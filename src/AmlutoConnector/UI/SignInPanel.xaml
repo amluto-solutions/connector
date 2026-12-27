@@ -1,0 +1,16 @@
+<UserControl x:Class="AmlutoConnector.UI.SignInPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:AmlutoConnector.UI" Focusable="False">
+  <StackPanel>
+    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource Bad}" Margin="0,8,0,0" FontSize="13" Visibility="{Binding HasMessage, Converter={StaticResource Vis}}" AutomationProperties.LiveSetting="Assertive"/>
+    <StackPanel Visibility="{Binding ShowSignIn, Converter={StaticResource Vis}}">
+      <StackPanel Visibility="{Binding ShowUser, Converter={StaticResource Vis}}" Margin="0,8,0,0"><TextBlock Text="{ui:T 'User name'}" Style="{StaticResource Sub}"/><TextBox x:Name="User" AutomationProperties.Name="{ui:T 'User name'}"/></StackPanel>
+      <StackPanel Visibility="{Binding ShowPassword, Converter={StaticResource Vis}}" Margin="0,8,0,0"><TextBlock x:Name="PassLabel" Text="{ui:T 'Password'}" Style="{StaticResource Sub}"/><PasswordBox x:Name="Pass" AutomationProperties.Name="{ui:T 'Password'}"/>
+        <CheckBox Content="{ui:T 'Save user name'}" Margin="0,8,0,0" IsChecked="{Binding SaveUser}" IsEnabled="{Binding CanChangeSaveUser}" Visibility="{Binding ShowUser, Converter={StaticResource Vis}}"/>
+        <CheckBox Content="{ui:T 'Save password on this PC'}" Margin="0,6,0,0" IsChecked="{Binding SavePassword}" Visibility="{Binding MaySave, Converter={StaticResource Vis}}"/></StackPanel>
+      <StackPanel Visibility="{Binding ShowCode, Converter={StaticResource Vis}}" Margin="0,8,0,0"><TextBlock Text="{Binding CodeText}" Style="{StaticResource Sub}" Margin="2,0,0,3" Visibility="{Binding ShowCodeLabel, Converter={StaticResource Vis}}"/>
+        <ui:CodeBox x:Name="Code" Visibility="{Binding SixDigits, Converter={StaticResource Vis}}" AutomationProperties.Name="{ui:T 'Code'}"/>
+        <TextBox x:Name="LongCode" Visibility="{Binding OtherCode, Converter={StaticResource Vis}}" AutomationProperties.Name="{ui:T 'Code'}"/></StackPanel>
+      <Button x:Name="Go" Content="{ui:T 'Connect'}" Style="{StaticResource Main}" Margin="0,10,0,0" Click="GoClick"/>
+      <Button x:Name="Change" Content="{ui:T 'Change user name or password'}" Style="{StaticResource Link}" Click="EditClick" Visibility="{Binding HidesPassword, Converter={StaticResource Vis}}" FontSize="13"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

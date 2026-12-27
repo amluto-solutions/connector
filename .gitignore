@@ -1,0 +1,20 @@
+# Never commit VPN profiles or keys
+*.ovpn
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+auth*.txt
+
+# Build output
+bin/
+obj/
+dist/
+node_modules/
+target/
+*.log
+.vs/
+
+# Hosting details
+site/deploy.local.json

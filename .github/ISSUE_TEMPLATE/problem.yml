@@ -1,0 +1,13 @@
+name: Something does not work
+description: Tell us what went wrong
+body:
+  - type: markdown
+    attributes: { value: "**This page is public.** Do not add passwords, keys, addresses, host names or your .ovpn file." }
+  - type: textarea
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Versions, description: "In the app: About. For example Amluto Connector 1.0.0, OpenVPN 2.7.10" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Log, description: "In the app: Log > Copy. It removes addresses and names, but read it before you send it.", render: text }

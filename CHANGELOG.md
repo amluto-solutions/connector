@@ -4,7 +4,7 @@
 
 The first public version.
 
-- Connect and disconnect with one switch, in the window or near the clock
+- Connect and disconnect with one switch, in the window or in the task tray
 - One-time codes: joined to the password, sent on their own, or asked for by the server
 - The logo shows the state: grey, amber, green or red
 - Import by drag and drop, duplicates, order, export and backup

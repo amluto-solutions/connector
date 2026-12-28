@@ -22,7 +22,7 @@ It replaces only the window. The free [OpenVPN community program](https://openvp
 
 ## What it does
 
-- **Connect with one switch**, from the main window or the icon near the clock.
+- **Connect with one switch**, from the main window or the icon in the task tray.
 - **One-time codes:** joined to the password, sent separately, or asked for by the server.
 - **See what happens:** the logo shows the state; time, speed, addresses and a 30-day history are one click away.
 - **Profiles:** drop an `.ovpn` file on the window, rename, reorder, export, or back everything up.

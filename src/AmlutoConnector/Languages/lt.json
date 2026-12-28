@@ -3,7 +3,7 @@
  "Profiles": "Profiliai",
  "Add a profile, or drop it here": "Pridėkite profilį arba įmeskite jį čia",
  "Welcome": "Sveiki",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Langas atsidaro greičiausiai, kai programa paleidžiama kartu su „Windows“. Tada jis laukia šalia laikrodžio.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Langas atsidaro greičiausiai, kai programa paleidžiama kartu su „Windows“. Tada jis laukia pranešimų srityje.",
  "Start with Windows": "Paleisti kartu su „Windows“",
  "Continue": "Tęsti",
  "Show it": "Rodyti",

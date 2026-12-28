@@ -3,7 +3,7 @@
  "Profiles": "Profiler",
  "Add a profile, or drop it here": "Tilføj en profil, eller træk den herhen",
  "Welcome": "Velkommen",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Vinduet åbner hurtigst, når appen starter med Windows. Det venter så ved uret.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Vinduet åbner hurtigst, når appen starter med Windows. Det venter så i meddelelsesområdet.",
  "Start with Windows": "Start med Windows",
  "Continue": "Fortsæt",
  "Show it": "Vis den",

@@ -3,7 +3,7 @@
  "Profiles": "Profil",
  "Add a profile, or drop it here": "Tambahkan profil, atau seret ke sini",
  "Welcome": "Selamat datang",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Jendela terbuka paling cepat jika aplikasi dimulai bersama Windows. Setelah itu, jendela menunggu di dekat jam.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Jendela terbuka paling cepat jika aplikasi dimulai bersama Windows. Setelah itu, jendela menunggu di area notifikasi.",
  "Start with Windows": "Mulai dengan Windows",
  "Continue": "Lanjut",
  "Show it": "Tampilkan",

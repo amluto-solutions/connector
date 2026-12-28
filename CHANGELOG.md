@@ -1,5 +1,9 @@
 # Changelog
 
+## Next version
+
+- No more full setup with OpenVPN inside. The website shows how to get OpenVPN.
+
 ## 1.0.0
 
 The first public version.

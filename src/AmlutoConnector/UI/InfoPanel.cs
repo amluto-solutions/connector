@@ -18,7 +18,7 @@ public sealed class InfoPanel : StackPanel
         System.Windows.Automation.AutomationProperties.SetName(copy, L.T("Copy connection info"));
         copy.Click += async (_, _) =>
         {
-            try { Clipboard.SetText(string.Join("\r\n", (_vm?.Info ?? []).Select(r => $"{r.Label}: {r.Value.Replace("\n", ", ")}"))); copy.Content = "Copied"; }
+            try { Clipboard.SetText(string.Join("\r\n", (_vm?.Info ?? []).Select(r => $"{r.Label}: {r.Value.Replace("\n", ", ")}"))); copy.Content = L.T("Copied"); }
             catch (System.Runtime.InteropServices.ExternalException) { copy.Content = L.T("Not copied. Try again"); }
             await Task.Delay(1800); copy.Content = L.T("Copy");
         };

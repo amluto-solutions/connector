@@ -3,7 +3,7 @@
  "Profiles": "Profiilid",
  "Add a profile, or drop it here": "Lisage profiil või lohistage see siia",
  "Welcome": "Tere tulemast",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Aken avaneb kõige kiiremini, kui rakendus käivitub koos Windowsiga. Seejärel ootab see kella juures.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Aken avaneb kõige kiiremini, kui rakendus käivitub koos Windowsiga. Seejärel ootab see teavitusalas.",
  "Start with Windows": "Käivita koos Windowsiga",
  "Continue": "Jätka",
  "Show it": "Näita seda",

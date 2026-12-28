@@ -3,7 +3,7 @@
  "Profiles": "プロファイル",
  "Add a profile, or drop it here": "プロファイルを追加、またはここにドロップ",
  "Welcome": "ようこそ",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Windows の起動時にアプリを開始すると、ウィンドウが最も速く開きます。その後は時計の近くで待機します。",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Windows の起動時にアプリを開始すると、ウィンドウが最も速く開きます。その後は通知領域で待機します。",
  "Start with Windows": "Windows の起動時に開始",
  "Continue": "続行",
  "Show it": "表示",

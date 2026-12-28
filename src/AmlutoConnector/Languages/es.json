@@ -3,7 +3,7 @@
  "Profiles": "Perfiles",
  "Add a profile, or drop it here": "Añade un perfil o arrástralo aquí",
  "Welcome": "Bienvenido",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "La ventana se abre más rápido si la app se inicia con Windows. Después espera junto al reloj.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "La ventana se abre más rápido si la app se inicia con Windows. Después espera en el área de notificación.",
  "Start with Windows": "Iniciar con Windows",
  "Continue": "Continuar",
  "Show it": "Mostrar",

@@ -3,7 +3,7 @@
  "Profiles": "Hồ sơ",
  "Add a profile, or drop it here": "Thêm hồ sơ hoặc thả vào đây",
  "Welcome": "Chào mừng",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Cửa sổ mở nhanh nhất khi ứng dụng khởi động cùng Windows. Sau đó nó chờ gần đồng hồ.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Cửa sổ mở nhanh nhất khi ứng dụng khởi động cùng Windows. Sau đó nó chờ trong khay hệ thống.",
  "Start with Windows": "Khởi động cùng Windows",
  "Continue": "Tiếp tục",
  "Show it": "Hiển thị",

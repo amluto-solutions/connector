@@ -3,7 +3,7 @@
  "Profiles": "設定檔",
  "Add a profile, or drop it here": "新增設定檔，或將其拖曳到此處",
  "Welcome": "歡迎",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "隨 Windows 啟動時，視窗開啟最快。之後它會待在時鐘旁邊。",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "隨 Windows 啟動時，視窗開啟最快。之後它會待在通知區域。",
  "Start with Windows": "隨 Windows 啟動",
  "Continue": "繼續",
  "Show it": "顯示",

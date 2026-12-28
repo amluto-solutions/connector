@@ -38,10 +38,11 @@ There is no account and no tracking. The app asks GitHub once a day if there is 
 
 You need Windows 11, 64-bit, and OpenVPN 2.7 or later. .NET is included.
 
+**Not got OpenVPN yet?** Download the Windows file that ends in `amd64.msi` from [OpenVPN’s download page](https://openvpn.net/community-downloads/), or run `winget install OpenVPNTechnologies.OpenVPN`. OpenVPN Connect is a different program and does not work with this app.
+
 | File | For |
 |---|---|
-| `…-setup.exe` | You have OpenVPN already. No administrator needed. |
-| `…-full-setup.exe` | You do not have OpenVPN yet. It also contains the unchanged installer from OpenVPN Inc.; Windows asks for an administrator for that part. |
+| `…-setup.exe` | Installs the app for you only. No administrator needed. |
 | `…-portable.exe` | One file, nothing to install. OpenVPN must be installed. |
 
 **Windows may say "Windows protected your PC".** The files have no paid signing certificate, so Windows does not know them until enough people have used them. To be sure that a file is ours, compare its SHA-256 with `SHA256SUMS.txt` on the release page:
@@ -74,6 +75,6 @@ No code from OpenVPN GUI is copied here, and pull requests must keep it that way
 
 [MIT](LICENSE). The Amluto name and logo are not part of the licence ([TRADEMARKS.md](TRADEMARKS.md)).
 
-OpenVPN® is a registered trademark of OpenVPN Inc. This project is not connected to, or approved by, OpenVPN Inc. The full setup contains the unchanged OpenVPN installer under the GPL version 2; its source code is attached to the same release.
+OpenVPN® is a registered trademark of OpenVPN Inc. This project is not connected to, or approved by, OpenVPN Inc.
 
 Made by [Amluto Solutions Ltd](https://amluto.com/), UK.

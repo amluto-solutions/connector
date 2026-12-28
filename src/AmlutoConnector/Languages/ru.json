@@ -3,7 +3,7 @@
  "Profiles": "Профили",
  "Add a profile, or drop it here": "Добавьте профиль или перетащите его сюда",
  "Welcome": "Добро пожаловать",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Окно открывается быстрее всего, когда приложение запускается вместе с Windows. Затем оно ждёт у часов.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Окно открывается быстрее всего, когда приложение запускается вместе с Windows. Затем оно ждёт в области уведомлений.",
  "Start with Windows": "Запускать вместе с Windows",
  "Continue": "Далее",
  "Show it": "Показать",

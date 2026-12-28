@@ -3,7 +3,7 @@
  "Profiles": "Profily",
  "Add a profile, or drop it here": "Přidat profil, nebo ho sem přetáhnout",
  "Welcome": "Vítejte",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Okno se otevře nejrychleji, když se aplikace spustí spolu s Windows. Potom čeká u hodin.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Okno se otevře nejrychleji, když se aplikace spustí spolu s Windows. Potom čeká v oznamovací oblasti.",
  "Start with Windows": "Spouštět spolu s Windows",
  "Continue": "Pokračovat",
  "Show it": "Zobrazit",

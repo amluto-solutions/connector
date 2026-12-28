@@ -7,7 +7,7 @@
       <Button DockPanel.Dock="Bottom" Content="{ui:T 'Add a profile, or drop it here', Before='+  '}" Click="AddClick" Margin="0,12,0,0"/>
       <ScrollViewer x:Name="ListScroll" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-13,0"><StackPanel Margin="0,0,13,0">
         <Border Style="{StaticResource Card}" Margin="0,0,0,10" Visibility="{Binding NeedsSetup, Converter={StaticResource Vis}}"><StackPanel>
-          <TextBlock Text="{ui:T 'Welcome'}" FontWeight="Bold"/><TextBlock Style="{StaticResource Sub}" Margin="0,4,0,10" Text="{ui:T 'The window opens fastest when the app starts with Windows. It then waits near the clock.'}"/>
+          <TextBlock Text="{ui:T 'Welcome'}" FontWeight="Bold"/><TextBlock Style="{StaticResource Sub}" Margin="0,4,0,10" Text="{ui:T 'The window opens fastest when the app starts with Windows. It then waits in the task tray.'}"/>
           <CheckBox x:Name="SetupStart" Style="{StaticResource Switch}" IsChecked="True" Content="{ui:T 'Start with Windows'}"/><Button Content="{ui:T 'Continue'}" Style="{StaticResource Main}" Margin="0,12,0,0" Click="SetupClick"/></StackPanel></Border>
         <Border Style="{StaticResource Card}" Margin="0,0,0,10" Visibility="{Binding HasProblem, Converter={StaticResource Vis}}"><StackPanel>
           <TextBlock Text="{Binding ProblemTitle}" FontWeight="Bold" Foreground="{DynamicResource Bad}" AutomationProperties.LiveSetting="Assertive"/><TextBlock Text="{Binding Problem}" Margin="0,4,0,0"/><Button Content="{Binding Remedy}" Click="GetClick" Style="{StaticResource Main}" Margin="0,12,0,0"/></StackPanel></Border>

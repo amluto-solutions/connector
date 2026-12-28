@@ -3,7 +3,7 @@
  "Profiles": "Profiller",
  "Add a profile, or drop it here": "Profil ekleyin veya buraya bırakın",
  "Welcome": "Hoş geldiniz",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Pencere, uygulama Windows ile başladığında en hızlı açılır. Sonra saatin yanında bekler.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Pencere, uygulama Windows ile başladığında en hızlı açılır. Sonra sistem tepsisinde bekler.",
  "Start with Windows": "Windows ile başlat",
  "Continue": "Devam",
  "Show it": "Göster",

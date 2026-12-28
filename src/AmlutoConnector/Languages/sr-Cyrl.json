@@ -3,7 +3,7 @@
  "Profiles": "Профили",
  "Add a profile, or drop it here": "Додајте профил или га превуците овде",
  "Welcome": "Добро дошли",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Прозор се отвара најбрже кад се апликација покрене са Windows-ом. Затим чека поред сата.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Прозор се отвара најбрже кад се апликација покрене са Windows-ом. Затим чека у области за обавештења.",
  "Start with Windows": "Покрени са Windows-ом",
  "Continue": "Настави",
  "Show it": "Прикажи",

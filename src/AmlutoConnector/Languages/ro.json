@@ -3,7 +3,7 @@
  "Profiles": "Profiluri",
  "Add a profile, or drop it here": "Adăugați un profil sau trageți-l aici",
  "Welcome": "Bun venit",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Fereastra se deschide cel mai repede când aplicația pornește odată cu Windows. Apoi așteaptă lângă ceas.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Fereastra se deschide cel mai repede când aplicația pornește odată cu Windows. Apoi așteaptă în zona de notificare.",
  "Start with Windows": "Pornire cu Windows",
  "Continue": "Continuați",
  "Show it": "Afișați-l",

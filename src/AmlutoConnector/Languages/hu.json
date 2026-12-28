@@ -3,7 +3,7 @@
  "Profiles": "Profilok",
  "Add a profile, or drop it here": "Adjon hozzá profilt, vagy húzza ide",
  "Welcome": "Üdvözöljük",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "A Windows indításakor az ablak a leggyorsabban nyílik meg. Ezután az óra mellett várakozik.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Az ablak a leggyorsabban akkor nyílik meg, ha az alkalmazás a Windows-zal indul. Ezután az értesítési területen vár.",
  "Start with Windows": "Indítás a Windows-zal",
  "Continue": "Tovább",
  "Show it": "Megjelenítés",

@@ -1,5 +1,5 @@
 ; Amluto Connector installer: for one user, without an administrator. build.ps1 gives the values.
-; /DVERSION /DAPP (folder with the app) /DLISTS (folder with the made file lists) /DOUT /DFULL (with OpenVPN) /DOVPN_MSI /DOVPN_VERSION
+; /DVERSION /DAPP (folder with the app) /DLISTS (folder with the made file lists) /DOUT
 Unicode true
 !include MUI2.nsh
 !include nsDialogs.nsh
@@ -7,12 +7,8 @@ Unicode true
 !include WinVer.nsh
 !include x64.nsh
 !include FileFunc.nsh
-!include WordFunc.nsh
 
 !define NAME "Amluto Connector"
-!ifndef LOWEST
-  !define LOWEST "2.7"   ; the lowest OpenVPN version, as in OpenVpnInstall.cs
-!endif
 !define EXE "AmlutoConnector.exe"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AmlutoConnector"
 !define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -77,8 +73,6 @@ UninstPage custom un.DataShow un.DataLeave
 
 Var StopGui      ; 1: OpenVPN GUI must not start with Windows
 Var HasGui       ; 1: it starts with Windows now
-Var AddVpn       ; 1: install OpenVPN too
-Var NeedVpn      ; 1: OpenVPN is missing or too old
 Var Box1
 Var Box2
 Var DeleteData
@@ -135,24 +129,11 @@ Function .onInit
     ${EndIf}
   ${EndIf}
 
-  StrCpy $NeedVpn 1
-  ReadRegStr $0 HKLM "SOFTWARE\OpenVPN" "exe_path"
-  ${If} $0 != ""
-  ${AndIf} ${FileExists} "$0"
-    ${GetFileVersion} "$0" $1
-    ${VersionCompare} "$1" "${LOWEST}" $2
-    ${If} $2 <> 2
-      StrCpy $NeedVpn 0
-    ${EndIf}
-  ${EndIf}
-
   ; A silent installation changes nothing outside the app, unless the command asks for it.
   StrCpy $StopGui 0
-  StrCpy $AddVpn 0
   ${GetParameters} $0
   ${IfNot} ${Silent}
     StrCpy $StopGui 1
-    StrCpy $AddVpn $NeedVpn
   ${EndIf}
   ClearErrors
   ${GetOptions} $0 "/STOPGUI" $1
@@ -163,56 +144,24 @@ FunctionEnd
 
 Function OptionsShow
   !ifdef TEST_LANGUAGE
-    StrCpy $NeedVpn 1
     StrCpy $HasGui 1
   !endif
-  !ifdef FULL
-    StrCpy $0 $NeedVpn
-  !else
-    StrCpy $0 0
-  !endif
-  ${If} $0 = 0
-  ${AndIf} $HasGui = 0
+  ${If} $HasGui = 0
     Abort   ; nothing to ask
   ${EndIf}
   !insertmacro MUI_HEADER_TEXT "$(OPTIONS)" "$(OPTIONS_LINE)"
   nsDialogs::Create 1018
   Pop $1
-  StrCpy $2 0
-  StrCpy $Box1 ""
-  StrCpy $Box2 ""
-  !ifdef FULL
-  ${If} $NeedVpn = 1
-    ${NSD_CreateCheckbox} 0 0u 100% 12u "$(INSTALL_VPN)"
-    Pop $Box1
-    ${NSD_SetState} $Box1 $AddVpn
-    ${NSD_CreateLabel} 12u 14u 95% 32u "$(INSTALL_VPN_LINE)"
-    Pop $1
-    StrCpy $2 50
-  ${EndIf}
-  !endif
-  !ifdef FULL
-    StrCpy $0 $NeedVpn
-  !endif
-  ${If} $HasGui = 1
-  ${OrIf} $0 = 1
-    ${NSD_CreateCheckbox} 0 $2u 100% 12u "$(STOP_GUI)"
-    Pop $Box2
-    ${NSD_SetState} $Box2 $StopGui
-    IntOp $2 $2 + 14
-    ${NSD_CreateLabel} 12u $2u 95% 48u "$(STOP_GUI_LINE)"
-    Pop $1
-  ${EndIf}
+  ${NSD_CreateCheckbox} 0 0u 100% 12u "$(STOP_GUI)"
+  Pop $Box2
+  ${NSD_SetState} $Box2 $StopGui
+  ${NSD_CreateLabel} 12u 14u 95% 48u "$(STOP_GUI_LINE)"
+  Pop $1
   nsDialogs::Show
 FunctionEnd
 
 Function OptionsLeave
-  ${If} $Box1 != ""
-    ${NSD_GetState} $Box1 $AddVpn
-  ${EndIf}
-  ${If} $Box2 != ""
-    ${NSD_GetState} $Box2 $StopGui
-  ${EndIf}
+  ${NSD_GetState} $Box2 $StopGui
 FunctionEnd
 
 Section "App"
@@ -236,46 +185,10 @@ Section "App"
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" $0
 
-  !ifdef FULL
-  ${If} $AddVpn = 1
-    DetailPrint "$(INSTALLING)"
-    InitPluginsDir
-    SetOutPath "$PLUGINSDIR"
-    File "/oname=openvpn.msi" "${OVPN_MSI}"
-    ; Windows runs this file as administrator. So no other program may change it from here on: the open file blocks that.
-    ClearErrors
-    FileOpen $R8 "$PLUGINSDIR\openvpn.msi" r
-    nsExec::Exec 'cmd.exe /c certutil.exe -hashfile "$PLUGINSDIR\openvpn.msi" SHA256 | findstr.exe /i /x ${OVPN_HASH}'
-    Pop $0
-    ${If} ${Errors}
-    ${OrIf} $0 != 0
-      StrCpy $0 "wrong checksum"
-    ${Else}
-      ExecWait '"$SYSDIR\msiexec.exe" /i "$PLUGINSDIR\openvpn.msi" /passive /norestart' $0
-    ${EndIf}
-    FileClose $R8
-    SetOutPath "$INSTDIR"
-    ${If} $0 = 0
-    ${OrIf} $0 = 3010
-      DetailPrint "$(VPN_OK)"
-    ${Else}
-      DetailPrint "$(VPN_NOT)"
-      MessageBox MB_OK|MB_ICONEXCLAMATION "$(VPN_NOT_LINE)" /SD IDOK
-      StrCpy $AddVpn 0
-    ${EndIf}
-  ${Else}
-    StrCpy $AddVpn 0
-  ${EndIf}
-  !else
-    StrCpy $AddVpn 0
-  !endif
-
   ; The same switch as in Windows Settings > Apps > Startup. The entry itself stays.
   ${If} $StopGui = 1
-    ${If} $HasGui = 1
-    ${OrIf} $AddVpn = 1
-      WriteRegBin HKCU "${APPROVED}" "OPENVPN-GUI" 030000000000000000000000
-    ${EndIf}
+  ${AndIf} $HasGui = 1
+    WriteRegBin HKCU "${APPROVED}" "OPENVPN-GUI" 030000000000000000000000
   ${EndIf}
 SectionEnd
 

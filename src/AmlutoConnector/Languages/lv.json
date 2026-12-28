@@ -3,7 +3,7 @@
  "Profiles": "Profili",
  "Add a profile, or drop it here": "Pievienojiet profilu vai ievelciet to šeit",
  "Welcome": "Laipni lūdzam",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Logs atveras visātrāk, ja lietotne startējas kopā ar Windows. Pēc tam tas gaida pulksteņa tuvumā.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Logs atveras visātrāk, ja lietotne startējas kopā ar Windows. Pēc tam tas gaida paziņojumu apgabalā.",
  "Start with Windows": "Sākt kopā ar Windows",
  "Continue": "Turpināt",
  "Show it": "Rādīt",

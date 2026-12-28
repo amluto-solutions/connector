@@ -3,13 +3,12 @@ import json, os
 here = os.path.dirname(os.path.abspath(__file__))
 NSIS = dict(en='English', bg='Bulgarian', ca='Catalan', cs='Czech', da='Danish', de='German', et='Estonian', el='Greek', es='Spanish', fr='French', ga='Irish', hr='Croatian', id='Indonesian', it='Italian', ja='Japanese', ko='Korean', lv='Latvian', lt='Lithuanian', hu='Hungarian', nl='Dutch', nb='Norwegian', pl='Polish', ro='Romanian', ru='Russian', sk='Slovak', sl='Slovenian', fi='Finnish', sv='Swedish', vi='Vietnamese', tr='Turkish', uk='Ukrainian')
 NSIS |= {'pt-BR': 'PortugueseBR', 'pt-PT': 'Portuguese', 'sr-Cyrl': 'Serbian', 'sr-Latn': 'SerbianLatin', 'zh-Hans': 'SimpChinese', 'zh-Hant': 'TradChinese'}   # NSIS has no Maltese: English
-VALUE = {'INSTALL_VPN': '${OVPN_VERSION}', 'INSTALLING': '${OVPN_VERSION}'}   # in the other texts, {0} is $0
 words = json.load(open(here + '/languages/setup.json', encoding='utf-8'))
 out = [f'!insertmacro MUI_LANGUAGE "{n}"' for n in NSIS.values()]
 for code, n in NSIS.items():
     for key, english in words['en'].items():
         t = words.get(code, {}).get(key, english).replace('$', '$$').replace('"', '$\\"').replace('\n', '$\\r$\\n')
-        out.append(f'LangString {key} ${{LANG_{n.upper()}}} "{t.replace("{0}", VALUE.get(key, "$0"))}"')
+        out.append(f'LangString {key} ${{LANG_{n.upper()}}} "{t.replace("{0}", "$0")}"')
 open(here + '/languages/languages.nsh', 'w', encoding='utf-8-sig', newline='\n').write('; Made by languages.py. Change languages/setup.json.\n' + '\n'.join(out) + '\n')
 
 # Each text in the code must have a translation in each language, with the same places for values.

@@ -3,7 +3,7 @@
  "Profiles": "Profielen",
  "Add a profile, or drop it here": "Voeg een profiel toe, of sleep het hierheen",
  "Welcome": "Welkom",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Het venster opent het snelst als de app met Windows start. Het wacht dan bij de klok.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Het venster opent het snelst als de app met Windows start. Het wacht dan in het systeemvak.",
  "Start with Windows": "Starten met Windows",
  "Continue": "Doorgaan",
  "Show it": "Tonen",

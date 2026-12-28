@@ -3,7 +3,7 @@
  "Profiles": "Profiilit",
  "Add a profile, or drop it here": "Lisää profiili tai vedä se tähän",
  "Welcome": "Tervetuloa",
- "The window opens fastest when the app starts with Windows. It then waits near the clock.": "Ikkuna avautuu nopeimmin, kun sovellus käynnistyy Windowsin mukana. Sitten se odottaa kellon lähellä.",
+ "The window opens fastest when the app starts with Windows. It then waits in the task tray.": "Ikkuna avautuu nopeimmin, kun sovellus käynnistyy Windowsin mukana. Sitten se odottaa ilmaisinalueella.",
  "Start with Windows": "Käynnistä Windowsin mukana",
  "Continue": "Jatka",
  "Show it": "Näytä se",

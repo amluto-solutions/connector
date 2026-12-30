@@ -9,7 +9,7 @@ One switch to connect. One-time codes that work.</p>
   <a href="https://connector.amluto.com/">Website</a> ·
   <a href="https://github.com/amluto-solutions/connector/releases/latest">Download</a> ·
   <a href="https://github.com/amluto-solutions/connector/issues">Report a problem</a> ·
-  <a href="https://buymeacoffee.com/amluto">Support the project</a>
+  <a href="https://ko-fi.com/amluto">Support the project</a>
 </p>
 
 ![The main window with a connected profile](docs/pictures/main.png)

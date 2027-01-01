@@ -6,6 +6,13 @@ Add-Type -TypeDefinition @"
 using System; using System.Runtime.InteropServices;
 public static class Shot { [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f); [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r); public struct R { public int L, T, X, B; } }
 "@
+# What a screen reader hears: Windows calls this from another process, the same way as for Narrator.
+Add-Type -ReferencedAssemblies ([Windows.Automation.AutomationElement].Assembly.Location), ([Windows.Automation.AutomationElementIdentifiers].Assembly.Location), 'System.Collections.Concurrent', 'System.Runtime' -TypeDefinition @"
+using System.Windows.Automation;
+public static class Ear { public static readonly System.Collections.Concurrent.ConcurrentQueue<string> Heard = new();
+  public static void Listen(AutomationElement w) { Automation.AddAutomationEventHandler(AutomationElementIdentifiers.LiveRegionChangedEvent, w, TreeScope.Subtree, (s, e) => { try { Heard.Enqueue(((AutomationElement)s).Current.Name); } catch (ElementNotAvailableException) { } });
+    Automation.AddAutomationEventHandler(AutomationElementIdentifiers.NotificationEvent, w, TreeScope.Subtree, (s, e) => Heard.Enqueue(((NotificationEventArgs)e).DisplayString)); } }
+"@
 function Save-Window($h, $file) { $r = [Shot+R]::new(); [Shot]::GetWindowRect($h, [ref]$r) | Out-Null; $b = [Drawing.Bitmap]::new($r.X - $r.L, $r.B - $r.T); $g = [Drawing.Graphics]::FromImage($b); $dc = $g.GetHdc(); [Shot]::PrintWindow($h, $dc, 2) | Out-Null; $g.ReleaseHdc($dc); $b.Save($file); $g.Dispose(); $b.Dispose() }
 Remove-Item "$Work\data", "$Work\profiles" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$Work\data", "$Work\profiles", "$Work\shots" | Out-Null
@@ -32,15 +39,15 @@ $sw = [Diagnostics.Stopwatch]::StartNew(); $proc = Start-Process $exe -PassThru
 try {
     Wait-For { $proc.Refresh(); $proc.MainWindowHandle -ne 0 } | Out-Null; $cold = $sw.ElapsedMilliseconds
     $win = Get-Win; Check "window opens (first start $cold ms)" ($cold -lt 1500)
-    Check 'both profiles show' (Wait-For { (Find 'Connect Home' 'CheckBox') -and (Find 'Connect Office' 'CheckBox') }); Start-Sleep -Milliseconds 1500; Shoot '1-list'; Check 'the window icon is white at the start' ((Icon-Tone '1-list') -eq 'white')
+    [Ear]::Listen($win); Check 'both profiles show' (Wait-For { (Find 'Connect Home' 'CheckBox') -and (Find 'Connect Office' 'CheckBox') }); Start-Sleep -Milliseconds 1500; Shoot '1-list'; Check 'the window icon is white at the start' ((Icon-Tone '1-list') -eq 'white')
     function On-Top { $win.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Current.IsTopmost }; Check 'the window stays on top before the connection' (On-Top)
     $sw.Restart(); Toggle 'Connect Home'; $f = Wait-For { Find 'User name' 'Edit' }; Check "sign-in fields show ($($sw.ElapsedMilliseconds) ms with the test tool)" $f; Shoot '2-signin'
     Fill 'User name' 'test'; Fill 'Password' 'test-pass'; Toggle 'Save password on this PC'; Fill 'Code' '000000'; Press 'Connect'
-    Check 'wrong code gives a message' (Wait-For { Has 'Not accepted' }); Check 'a refused password is not saved' (-not (Test-Path "$Work\data\passwords.json")); Shoot '3-error'; Check 'the window icon is red after a refusal' ((Icon-Tone '3-error') -eq 'red')
+    Check 'wrong code gives a message' (Wait-For { Has 'Not accepted' }); Check 'a screen reader hears the refusal' (Wait-For { [Ear]::Heard -match 'Not accepted' }); Check 'a refused password is not saved' (-not (Test-Path "$Work\data\passwords.json")); Shoot '3-error'; Check 'the window icon is red after a refusal' ((Icon-Tone '3-error') -eq 'red')
     function Colours { $b = [Drawing.Bitmap]::new("$Work\shots\$Theme-3-error.png"); $n = @{}; for ($y = 0; $y -lt [math]::Min(260, $b.Height); $y++) { for ($x = 0; $x -lt 160; $x++) { $n[$b.GetPixel($x, $y).ToArgb() -band 0xffffff]++ } }; $b.Dispose(); $n }
     $n = Colours; $red, $amber = if ($Theme -eq 'dark') { 0xFF929A, 0xF5B841 } else { 0xB3262F, 0xD99A16 }; Check "a refused sign-in makes the logo red ($([int]$n[$red]) red, $([int]$n[$amber]) amber pixels)" ($n[$red] -gt 100 -and -not $n[$amber])
     Fill 'Code' '123456'; Press 'Connect'
-    Check 'correct code connects' (Wait-For { Has '^Connected 0' }); Check 'password is saved after success' (Wait-For { Test-Path "$Work\data\passwords.json" })
+    Check 'correct code connects' (Wait-For { Has '^Connected 0' }); Check 'a screen reader hears the connection' (Wait-For { [Ear]::Heard -match '^Home: Connected' }); Check 'password is saved after success' (Wait-For { Test-Path "$Work\data\passwords.json" })
     1..3 | ForEach-Object { docker exec amluto-vpn-test ping -c 3 -i 0.2 -s 9000 10.99.99.2 | Out-Null; Start-Sleep -Milliseconds 900 }; Check 'connected: not on top any more' (-not (On-Top)); Shoot '4-connected'; Check 'the window icon is green when connected' ((Icon-Tone '4-connected') -eq 'green')
     Press 'Open Home'; Check 'large view shows' (Wait-For { Find 'Disconnect' 'Button' }); Shoot '5-large'
     (Find 'Connection info' 'Button').GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle(); Check 'connection info shows the address, server and encryption' (Wait-For { (Has '^10\.\d+\.\d+\.\d+$') -and (Has '^127\.0\.0\.1, port 11940$') -and (Has 'GCM.*TLS 1') -and (Has 'Does not go through') }); Shoot '5b-info'

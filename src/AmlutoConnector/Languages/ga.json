@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Tá earráid sa phróifíl: {0}",
  "The server name was not found. Check your internet connection.": "Níor aimsíodh ainm an fhreastalaí. Seiceáil do nasc idirlín.",
  "Language": "Teanga",
- "Same as Windows": "Mar an gcéanna le Windows"
+ "Same as Windows": "Mar an gcéanna le Windows",
+ "Add from a web link": "Cuir leis ó nasc gréasáin",
+ "Web link": "Nasc gréasáin",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Greamaigh an nasc ó do riarthóir VPN. Tosaíonn sé le https:// nó openvpn://.",
+ "Get the profile": "Faigh an phróifíl",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Ní féidir leis an aip an nasc seo a úsáid. Caithfidh sé tosú le https:// nó openvpn://import-profile/.",
+ "Asking the server…": "Ag fiafraí den fhreastalaí…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Dhiúltaigh an freastalaí don nasc ({0}). B’fhéidir go bhfuil an nasc ró-shean, nó gur úsáideadh cheana é. Iarr nasc nua ar do riarthóir VPN.",
+ "The app cannot trust this server: its certificate is not valid.": "Ní féidir leis an aip muinín a chur sa fhreastalaí seo: níl a theastas bailí.",
+ "This link does not give a VPN profile.": "Ní thugann an nasc seo próifíl VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Níor fhreagair an freastalaí. Seiceáil an nasc agus do nasc idirlín.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "Ní ligeann OpenVPN don úsáideoir Windows seo an phróifíl seo a thosú. Ní mór do riarthóir é a cheadú uair amháin.",
+ "Allow this user?": "An gceadófar an t-úsáideoir seo?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Cuireann sé seo {0} leis an ngrúpa “{1}” ar an ríomhaire seo. Iarrann Windows riarthóir.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Is féidir le húsáideoir sa ghrúpa seo aon phróifíl VPN a thosú. Is féidir le próifíl VPN socruithe líonra a athrú agus trácht idirlín an ríomhaire seo a sheoladh trí fhreastalaí eile. Ná ceadaigh ach úsáideoir a bhfuil muinín agat as.",
+ "Allow this user": "Ceadaigh an t-úsáideoir seo",
+ "Not allowed": "Níl cead ann",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Níorbh fhéidir le Windows an t-úsáideoir a chur leis an ngrúpa. Iarr ar riarthóir an ríomhaire seo tú a chur leis an ngrúpa “{0}”."
 }

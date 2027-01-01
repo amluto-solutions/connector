@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profilul are o eroare: {0}",
  "The server name was not found. Check your internet connection.": "Numele serverului nu a fost găsit. Verificați conexiunea la internet.",
  "Language": "Limbă",
- "Same as Windows": "Ca în Windows"
+ "Same as Windows": "Ca în Windows",
+ "Add from a web link": "Adăugați dintr-un link web",
+ "Web link": "Link web",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Lipiți linkul de la administratorul VPN. Începe cu https:// sau openvpn://.",
+ "Get the profile": "Obțineți profilul",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Aplicația nu poate folosi acest link. Trebuie să înceapă cu https:// sau openvpn://import-profile/.",
+ "Asking the server…": "Se întreabă serverul…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Serverul a refuzat linkul ({0}). Linkul poate fi prea vechi sau deja folosit. Cereți administratorului VPN unul nou.",
+ "The app cannot trust this server: its certificate is not valid.": "Aplicația nu poate avea încredere în acest server: certificatul lui nu este valid.",
+ "This link does not give a VPN profile.": "Acest link nu oferă un profil VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Serverul nu a răspuns. Verificați linkul și conexiunea la internet.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN nu permite acestui utilizator Windows să pornească acest profil. Un administrator trebuie să permită acest lucru o singură dată.",
+ "Allow this user?": "Permiteți acest utilizator?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Aceasta adaugă {0} la grupul „{1}” de pe acest PC. Windows cere aprobarea unui administrator.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Un utilizator din acest grup poate porni orice profil VPN. Un profil VPN poate modifica setările de rețea și poate trimite traficul internet al acestui PC printr-un alt server. Permiteți doar un utilizator în care aveți încredere.",
+ "Allow this user": "Permiteți acest utilizator",
+ "Not allowed": "Nepermis",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows nu a putut adăuga utilizatorul în grup. Cereți administratorului acestui PC să vă adauge în grupul „{0}”."
 }

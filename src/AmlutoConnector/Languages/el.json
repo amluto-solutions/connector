@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Το προφίλ έχει σφάλμα: {0}",
  "The server name was not found. Check your internet connection.": "Το όνομα διακομιστή δεν βρέθηκε. Ελέγξτε τη σύνδεση στο internet.",
  "Language": "Γλώσσα",
- "Same as Windows": "Ίδια με τα Windows"
+ "Same as Windows": "Ίδια με τα Windows",
+ "Add from a web link": "Προσθήκη από σύνδεσμο ιστού",
+ "Web link": "Σύνδεσμος ιστού",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Επικολλήστε τον σύνδεσμο από τον διαχειριστή VPN σας. Ξεκινά με https:// ή openvpn://.",
+ "Get the profile": "Λήψη προφίλ",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Η εφαρμογή δεν μπορεί να χρησιμοποιήσει αυτόν τον σύνδεσμο. Πρέπει να ξεκινά με https:// ή openvpn://import-profile/.",
+ "Asking the server…": "Ερώτηση στον διακομιστή…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Ο διακομιστής απέρριψε τον σύνδεσμο ({0}). Ο σύνδεσμος ίσως είναι παλιός ή έχει ήδη χρησιμοποιηθεί. Ζητήστε νέο από τον διαχειριστή VPN σας.",
+ "The app cannot trust this server: its certificate is not valid.": "Η εφαρμογή δεν μπορεί να εμπιστευτεί αυτόν τον διακομιστή: το πιστοποιητικό του δεν είναι έγκυρο.",
+ "This link does not give a VPN profile.": "Αυτός ο σύνδεσμος δεν δίνει προφίλ VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Ο διακομιστής δεν απάντησε. Ελέγξτε τον σύνδεσμο και τη σύνδεσή σας στο internet.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "Το OpenVPN δεν επιτρέπει σε αυτόν τον χρήστη των Windows να εκκινήσει αυτό το προφίλ. Ένας διαχειριστής πρέπει να το επιτρέψει μία φορά.",
+ "Allow this user?": "Να επιτραπεί αυτός ο χρήστης;",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Αυτό προσθέτει τον χρήστη {0} στην ομάδα «{1}» σε αυτόν τον υπολογιστή. Τα Windows ζητούν έναν διαχειριστή.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Ένας χρήστης σε αυτή την ομάδα μπορεί να εκκινήσει οποιοδήποτε προφίλ VPN. Ένα προφίλ VPN μπορεί να αλλάξει τις ρυθμίσεις δικτύου και να στείλει την κυκλοφορία στο internet αυτού του υπολογιστή μέσω άλλου διακομιστή. Επιτρέψτε μόνο σε χρήστη που εμπιστεύεστε.",
+ "Allow this user": "Να επιτραπεί αυτός ο χρήστης",
+ "Not allowed": "Δεν επιτρέπεται",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Τα Windows δεν μπόρεσαν να προσθέσουν τον χρήστη στην ομάδα. Ζητήστε από τον διαχειριστή αυτού του υπολογιστή να σας προσθέσει στην ομάδα «{0}»."
 }

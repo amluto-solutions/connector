@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "В профиле ошибка: {0}",
  "The server name was not found. Check your internet connection.": "Имя сервера не найдено. Проверьте подключение к интернету.",
  "Language": "Язык",
- "Same as Windows": "Как в Windows"
+ "Same as Windows": "Как в Windows",
+ "Add from a web link": "Добавить по веб-ссылке",
+ "Web link": "Веб-ссылка",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Вставьте ссылку от администратора VPN. Она начинается с https:// или openvpn://.",
+ "Get the profile": "Получить профиль",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Приложение не может использовать эту ссылку. Она должна начинаться с https:// или openvpn://import-profile/.",
+ "Asking the server…": "Запрос к серверу…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Сервер отклонил ссылку ({0}). Ссылка могла устареть или уже быть использована. Попросите администратора VPN прислать новую.",
+ "The app cannot trust this server: its certificate is not valid.": "Приложение не может доверять этому серверу: его сертификат недействителен.",
+ "This link does not give a VPN profile.": "Эта ссылка не содержит профиль VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Сервер не ответил. Проверьте ссылку и подключение к интернету.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN не разрешает этому пользователю Windows запускать этот профиль. Администратор должен разрешить это один раз.",
+ "Allow this user?": "Разрешить этому пользователю?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Это добавит {0} в группу «{1}» на этом компьютере. Windows запросит подтверждение администратора.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Пользователь в этой группе может запускать любой профиль VPN. Профиль VPN может менять сетевые настройки и отправлять интернет-трафик этого компьютера через другой сервер. Разрешайте только тем пользователям, которым доверяете.",
+ "Allow this user": "Разрешить этому пользователю",
+ "Not allowed": "Не разрешено",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows не смогла добавить пользователя в группу. Попросите администратора этого компьютера добавить вас в группу «{0}»."
 }

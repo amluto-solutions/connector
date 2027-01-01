@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profiilissa on virhe: {0}",
  "The server name was not found. Check your internet connection.": "Palvelimen nimeä ei löytynyt. Tarkista internet-yhteys.",
  "Language": "Kieli",
- "Same as Windows": "Sama kuin Windowsissa"
+ "Same as Windows": "Sama kuin Windowsissa",
+ "Add from a web link": "Lisää verkkolinkistä",
+ "Web link": "Verkkolinkki",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Liitä linkki VPN-järjestelmänvalvojaltasi. Se alkaa https:// tai openvpn://.",
+ "Get the profile": "Hae profiili",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Sovellus ei voi käyttää tätä linkkiä. Sen täytyy alkaa https:// tai openvpn://import-profile/.",
+ "Asking the server…": "Kysytään palvelimelta…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Palvelin hylkäsi linkin ({0}). Linkki voi olla liian vanha tai jo käytetty. Pyydä VPN-järjestelmänvalvojaltasi uusi.",
+ "The app cannot trust this server: its certificate is not valid.": "Sovellus ei voi luottaa tähän palvelimeen: sen varmenne ei ole voimassa.",
+ "This link does not give a VPN profile.": "Tämä linkki ei anna VPN-profiilia.",
+ "The server did not answer. Check the link and your internet connection.": "Palvelin ei vastannut. Tarkista linkki ja internet-yhteytesi.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN ei anna tämän Windows-käyttäjän käynnistää tätä profiilia. Järjestelmänvalvojan on sallittava se kerran.",
+ "Allow this user?": "Sallitaanko tämä käyttäjä?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Tämä lisää käyttäjän {0} ryhmään ”{1}” tällä tietokoneella. Windows pyytää järjestelmänvalvojan lupaa.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Tämän ryhmän käyttäjä voi käynnistää minkä tahansa VPN-profiilin. VPN-profiili voi muuttaa verkkoasetuksia ja lähettää tämän tietokoneen internet-liikenteen toisen palvelimen kautta. Salli vain käyttäjä, johon luotat.",
+ "Allow this user": "Salli tämä käyttäjä",
+ "Not allowed": "Ei sallittu",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows ei voinut lisätä käyttäjää ryhmään. Pyydä tämän tietokoneen järjestelmänvalvojaa lisäämään sinut ryhmään ”{0}”."
 }

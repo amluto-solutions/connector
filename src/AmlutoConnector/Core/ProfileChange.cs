@@ -68,10 +68,11 @@ public sealed partial record ProfileChange(Traffic Traffic = Traffic.AsProfile, 
 
     static string Folder => Path.Combine(AppData.Folder, "run");
     /// <summary>The copy has the keys of the profile, so only this user can open the folder.</summary>
-    public string WriteCopy(Profile p)
+    /// <param name="again">The name of an earlier copy, when openvpn.exe reads that file again.</param>
+    public string WriteCopy(Profile p, string? again = null)
     {
         Directory.CreateDirectory(Folder); ProfileStore.LimitAccess(Folder);
-        string file = Path.Combine(Folder, Guid.NewGuid().ToString("N") + ".ovpn");
+        string file = again ?? Path.Combine(Folder, Guid.NewGuid().ToString("N") + ".ovpn");
         File.WriteAllBytes(file, Apply(File.ReadAllBytes(p.Path))); return file;
     }
     /// <summary>Removes copies that a crash left.</summary>

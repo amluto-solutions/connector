@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profilen har en feil: {0}",
  "The server name was not found. Check your internet connection.": "Servernavnet ble ikke funnet. Sjekk internettforbindelsen.",
  "Language": "Språk",
- "Same as Windows": "Samme som Windows"
+ "Same as Windows": "Samme som Windows",
+ "Add from a web link": "Legg til fra en weblenke",
+ "Web link": "Weblenke",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Lim inn lenken fra VPN-administratoren din. Den starter med https:// eller openvpn://.",
+ "Get the profile": "Hent profilen",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Appen kan ikke bruke denne lenken. Den må starte med https:// eller openvpn://import-profile/.",
+ "Asking the server…": "Spør serveren…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Serveren avviste lenken ({0}). Lenken kan være for gammel, eller brukt allerede. Be VPN-administratoren din om en ny.",
+ "The app cannot trust this server: its certificate is not valid.": "Appen kan ikke stole på denne serveren: sertifikatet er ikke gyldig.",
+ "This link does not give a VPN profile.": "Denne lenken gir ingen VPN-profil.",
+ "The server did not answer. Check the link and your internet connection.": "Serveren svarte ikke. Sjekk lenken og internettforbindelsen.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN tillater ikke at denne Windows-brukeren starter denne profilen. En administrator må tillate det én gang.",
+ "Allow this user?": "Tillate denne brukeren?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Dette legger til {0} i gruppen «{1}» på denne PC-en. Windows ber om en administrator.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "En bruker i denne gruppen kan starte alle VPN-profiler. En VPN-profil kan endre nettverksinnstillingene og sende internettrafikken til denne PC-en gjennom en annen server. Tillat bare en bruker du stoler på.",
+ "Allow this user": "Tillat denne brukeren",
+ "Not allowed": "Ikke tillatt",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows kunne ikke legge brukeren til i gruppen. Be administratoren av denne PC-en om å legge deg til i «{0}»."
 }

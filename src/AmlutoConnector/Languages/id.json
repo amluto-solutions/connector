@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profil memiliki kesalahan: {0}",
  "The server name was not found. Check your internet connection.": "Nama server tidak ditemukan. Periksa koneksi internet Anda.",
  "Language": "Bahasa",
- "Same as Windows": "Sama seperti Windows"
+ "Same as Windows": "Sama seperti Windows",
+ "Add from a web link": "Tambah dari tautan web",
+ "Web link": "Tautan web",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Tempel tautan dari administrator VPN Anda. Tautan dimulai dengan https:// atau openvpn://.",
+ "Get the profile": "Ambil profil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Aplikasi tidak dapat menggunakan tautan ini. Tautan harus dimulai dengan https:// atau openvpn://import-profile/.",
+ "Asking the server…": "Memeriksa di server…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Server menolak tautan ({0}). Tautan mungkin sudah terlalu lama, atau sudah dipakai. Minta tautan baru dari administrator VPN Anda.",
+ "The app cannot trust this server: its certificate is not valid.": "Aplikasi tidak dapat mempercayai server ini: sertifikatnya tidak valid.",
+ "This link does not give a VPN profile.": "Tautan ini tidak memberikan profil VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Server tidak menjawab. Periksa tautan dan koneksi internet Anda.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN tidak mengizinkan pengguna Windows ini memulai profil ini. Administrator harus mengizinkannya satu kali.",
+ "Allow this user?": "Izinkan pengguna ini?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Ini menambahkan {0} ke grup “{1}” di PC ini. Windows meminta administrator.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Pengguna dalam grup ini dapat memulai profil VPN apa pun. Profil VPN dapat mengubah pengaturan jaringan dan mengirim lalu lintas internet PC ini melalui server lain. Izinkan hanya pengguna yang Anda percayai.",
+ "Allow this user": "Izinkan pengguna ini",
+ "Not allowed": "Tidak diizinkan",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows tidak dapat menambahkan pengguna ke grup. Minta administrator PC ini untuk menambahkan Anda ke “{0}”."
 }

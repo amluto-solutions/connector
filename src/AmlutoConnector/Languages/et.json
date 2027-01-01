@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profiilis on viga: {0}",
  "The server name was not found. Check your internet connection.": "Serveri nime ei leitud. Kontrollige internetiühendust.",
  "Language": "Keel",
- "Same as Windows": "Sama mis Windowsis"
+ "Same as Windows": "Sama mis Windowsis",
+ "Add from a web link": "Lisa veebilingi kaudu",
+ "Web link": "Veebilink",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Kleepige VPN-administraatorilt saadud link. See algab https:// või openvpn://.",
+ "Get the profile": "Hangi profiil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Rakendus ei saa seda linki kasutada. See peab algama järgmiselt: https:// või openvpn://import-profile/.",
+ "Asking the server…": "Päring serverile…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Server lükkas lingi tagasi ({0}). Link võib olla liiga vana või juba kasutatud. Küsige VPN-administraatorilt uut.",
+ "The app cannot trust this server: its certificate is not valid.": "Rakendus ei saa seda serverit usaldada: selle sertifikaat ei kehti.",
+ "This link does not give a VPN profile.": "See link ei anna VPN-profiili.",
+ "The server did not answer. Check the link and your internet connection.": "Server ei vastanud. Kontrollige linki ja internetiühendust.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN ei luba sellel Windowsi kasutajal seda profiili käivitada. Administraator peab selle üks kord lubama.",
+ "Allow this user?": "Kas lubada see kasutaja?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "See lisab kasutaja {0} sellel arvutis rühma „{1}“. Windows küsib administraatori luba.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Selle rühma kasutaja saab käivitada mis tahes VPN-profiili. VPN-profiil võib muuta võrguseadeid ja saata selle arvuti internetiliikluse läbi teise serveri. Lubage ainult kasutajale, keda usaldate.",
+ "Allow this user": "Luba see kasutaja",
+ "Not allowed": "Pole lubatud",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows ei saanud kasutajat rühma lisada. Paluge selle arvuti administraatoril lisada teid rühma „{0}“."
 }

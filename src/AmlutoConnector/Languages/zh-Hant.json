@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "設定檔有錯誤：{0}",
  "The server name was not found. Check your internet connection.": "找不到伺服器名稱。請檢查網際網路連線。",
  "Language": "語言",
- "Same as Windows": "與 Windows 相同"
+ "Same as Windows": "與 Windows 相同",
+ "Add from a web link": "從網頁連結新增",
+ "Web link": "網頁連結",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "請貼上 VPN 管理員提供的連結。連結以 https:// 或 openvpn:// 開頭。",
+ "Get the profile": "取得設定檔",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "應用程式無法使用此連結。連結必須以 https:// 或 openvpn://import-profile/ 開頭。",
+ "Asking the server…": "正在詢問伺服器…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "伺服器拒絕了此連結 ({0})。連結可能已過期或已被使用。請向 VPN 管理員索取新連結。",
+ "The app cannot trust this server: its certificate is not valid.": "應用程式無法信任此伺服器：其憑證無效。",
+ "This link does not give a VPN profile.": "此連結不提供 VPN 設定檔。",
+ "The server did not answer. Check the link and your internet connection.": "伺服器沒有回應。請檢查連結和網路連線。",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN 不允許這位 Windows 使用者啟動此設定檔。系統管理員必須允許一次。",
+ "Allow this user?": "允許此使用者？",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "這會將 {0} 加入此電腦上的「{1}」群組。Windows 會要求系統管理員確認。",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "此群組中的使用者可以啟動任何 VPN 設定檔。VPN 設定檔可以變更網路設定，並透過另一部伺服器傳送此電腦的網際網路流量。請只允許您信任的使用者。",
+ "Allow this user": "允許此使用者",
+ "Not allowed": "不允許",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows 無法將使用者加入群組。請要求此電腦的系統管理員將您加入「{0}」群組。"
 }

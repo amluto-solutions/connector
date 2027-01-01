@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profilde bir hata var: {0}",
  "The server name was not found. Check your internet connection.": "Sunucu adı bulunamadı. İnternet bağlantınızı kontrol edin.",
  "Language": "Dil",
- "Same as Windows": "Windows ile aynı"
+ "Same as Windows": "Windows ile aynı",
+ "Add from a web link": "Web bağlantısından ekle",
+ "Web link": "Web bağlantısı",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "VPN yöneticinizden aldığınız bağlantıyı yapıştırın. https:// veya openvpn:// ile başlar.",
+ "Get the profile": "Profili al",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Uygulama bu bağlantıyı kullanamaz. https:// veya openvpn://import-profile/ ile başlamalıdır.",
+ "Asking the server…": "Sunucuya soruluyor…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Sunucu bağlantıyı reddetti ({0}). Bağlantı çok eski olabilir ya da daha önce kullanılmış olabilir. VPN yöneticinizden yeni bir bağlantı isteyin.",
+ "The app cannot trust this server: its certificate is not valid.": "Uygulama bu sunucuya güvenemez: sertifikası geçerli değil.",
+ "This link does not give a VPN profile.": "Bu bağlantı bir VPN profili vermiyor.",
+ "The server did not answer. Check the link and your internet connection.": "Sunucu yanıt vermedi. Bağlantıyı ve internet bağlantınızı kontrol edin.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN bu Windows kullanıcısının bu profili başlatmasına izin vermez. Bunu bir yöneticinin bir kez onaylaması gerekir.",
+ "Allow this user?": "Bu kullanıcıya izin verilsin mi?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Bu işlem {0} kullanıcısını bu bilgisayardaki “{1}” grubuna ekler. Windows bir yönetici onayı ister.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Bu gruptaki bir kullanıcı herhangi bir VPN profilini başlatabilir. Bir VPN profili ağ ayarlarını değiştirebilir ve bu bilgisayarın internet trafiğini başka bir sunucu üzerinden gönderebilir. Yalnızca güvendiğiniz bir kullanıcıya izin verin.",
+ "Allow this user": "Bu kullanıcıya izin ver",
+ "Not allowed": "İzin verilmedi",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows kullanıcıyı gruba ekleyemedi. Bu bilgisayarın yöneticisinden sizi “{0}” grubuna eklemesini isteyin."
 }

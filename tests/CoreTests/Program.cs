@@ -1,6 +1,8 @@
 // Tests without extra packages. "CoreTests" runs the quick tests.
 // "CoreTests <folder>" also runs connection tests against the Docker server that wrote profiles to that folder.
+// "CoreTests <folder> network" runs the tests for a change of network. They pause the server, so run them alone.
 using System.IO;
+using System.Net.Http;
 using AmlutoConnector.Core;
 
 string data = Directory.CreateTempSubdirectory("amluto-test-").FullName;
@@ -84,19 +86,87 @@ Is("a file on another computer is refused before Windows looks for it", netThrew
 string leftover = Backup.NewFolder(); File.WriteAllText(Path.Combine(leftover, "x.key"), "x"); Backup.DeleteLeftover(); Is("an import folder that a crash left goes away", !Directory.Exists(leftover) && File.Exists(Path.Combine(data, "passwords.json")));
 Is("a path outside the folder is refused", threw && store.Find().Count == 2);
 
-if (args.Length > 0)
+Is("web links: only https, in both forms", new[] { "https://h.example/p", " openvpn://import-profile/https://h.example/p?t=1 ", "OPENVPN://import-profile/https%3A%2F%2Fh.example%2Fp" }.All(x => WebImport.Parse(x)?.Host == "h.example") && !new[] { "", "h.example", "http://h.example/p", "openvpn://import-profile/http://h.example/p", "openvpn://h.example", "file:///c:/x.ovpn", "https://a:b@h.example/p", "\\\\h\\x.ovpn" }.Any(x => WebImport.Parse(x) is not null));
+string webDir = Path.Combine(data, "web"); Directory.CreateDirectory(webDir);
+async Task<string> Web(int code, string body, string? name = null, Exception? fault = null)
+{
+    WebImport.Connection = () => new FakeWeb(() => { if (fault is not null) throw fault; var m = new HttpResponseMessage((System.Net.HttpStatusCode)code) { Content = new StringContent(body) }; if (name is not null) m.Content.Headers.TryAddWithoutValidation("Content-Disposition", $"attachment; filename=\"{name}\""); return m; });
+    try { return Path.GetRelativePath(webDir, await WebImport.GetAsync(new("https://h.example/secret-token"), webDir)); } catch (InvalidDataException e) { return "! " + e.Message; }
+}
+const string webProfile = "client\nremote vpn.example 1194\n";
+Is("web link: the profile gets the name from the server", await Web(200, webProfile, "Work.ovpn") == "Work.ovpn" && File.ReadAllText(Path.Combine(webDir, "Work.ovpn")) == webProfile);
+Is("web link: a name cannot leave the folder, and the token is not in the name", await Web(200, webProfile, "../../up.ovpn") == "up.ovpn" && await Web(200, webProfile) == "h.example.ovpn" && await Web(200, webProfile, "NUL.ovpn") == "h.example.ovpn" && await Web(200, webProfile, "...") == "h.example.ovpn");
+string[] webBad = [await Web(200, "<html>Sign in</html>"), await Web(200, webProfile + new string('#', 5 << 20)), await Web(404, ""), await Web(302, ""), await Web(0, "", null, new HttpRequestException(HttpRequestError.SecureConnectionError)), await Web(0, "", null, new HttpRequestException(HttpRequestError.NameResolutionError)), await Web(0, "", null, new TaskCanceledException())];
+Is("web link: each fault gives a text without the link", webBad.All(x => x.StartsWith("! ") && !x.Contains("secret")) && webBad[2].Contains("404") && webBad[4].Contains("certificate") && webBad[5] == webBad[6] && webBad[0] == webBad[1]);
+string? route = new VpnConnection().PathTo("1.1.1.1"); Is("the path to the internet is found, and is the same a second time", route == new VpnConnection().PathTo("1.1.1.1") && (route is not null || !System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable()));
+if (args.Contains("network"))   // alone, because it stops the test server for some seconds
+{
+    string F(string n) => Path.Combine(Path.GetFullPath(args[0]), n); string runFolder = Path.Combine(AppData.Folder, "run"); Directory.CreateDirectory(runFolder);
+    // A change of network. "persist-tun" keeps the old routes at a normal new try, and the server is silent, as from a wrong network.
+    string stay = F("test-stay.ovpn"); File.WriteAllText(stay, File.ReadAllText(F("test-concat.ovpn")) + "\npersist-tun\npersist-key\nconnect-timeout 3\n");
+    bool Tunnel() => System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Any(n => n.OperationalStatus == System.Net.NetworkInformation.OperationalStatus.Up && n.GetIPProperties().UnicastAddresses.Any(u => u.Address.ToString().StartsWith("10.99.99.")));
+    bool Until(Func<bool> f, int ms) { var w = System.Diagnostics.Stopwatch.StartNew(); while (w.ElapsedMilliseconds < ms) { if (f()) return true; Thread.Sleep(50); } return f(); }
+    void Docker(string what) { using var d = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("docker", what.Contains(' ') ? what : what + " amluto-vpn-test") { RedirectStandardOutput = true })!; d.WaitForExit(); }
+    foreach (var with in new ProfileChange?[] { null, new(Traffic.VpnOnly, "127.0.0.1", 11940) })
+    {
+        string name = with is null ? "network change" : "network change, changed profile", path = "wifi 192.0.2.1"; var c = new VpnConnection { PathTo = _ => path }; var steps = new List<string>(); int asked = 0; bool refused = false;
+        c.Trace += m => { lock (steps) steps.Add(m); }; c.Changed += () => { if (c.State == VpnState.NeedsSignIn) { asked++; refused |= c.Request!.Refused; c.SignIn("once", "test-pass", Random.Shared.Next(100000, 999999).ToString()); } };
+        var run = c.RunAsync(ProfileStore.Read(stay), false, with);
+        bool on = Until(() => c.State == VpnState.Connected && Tunnel(), 9000); bool paused = false;
+        try
+        {
+            Thread.Sleep(1000); await c.NetworkChangedAsync(); Is($"{name}: the same network changes nothing", on && c.State == VpnState.Connected && !steps.Contains("network changed"));
+            Docker("pause"); paused = true; path = "phone 198.51.100.1"; var clock = System.Diagnostics.Stopwatch.StartNew(); _ = c.NetworkChangedAsync();
+            Until(() => c.State == VpnState.Reconnecting, 6000); var seen = c.State; long after = clock.ElapsedMilliseconds; bool gone = Until(() => !Tunnel(), 8000); Is($"{name}: the app sees it ({seen}, {after} ms) and removes the old tunnel ({clock.ElapsedMilliseconds} ms)", seen == VpnState.Reconnecting && gone); if (!gone || seen != VpnState.Reconnecting) Console.WriteLine("      " + string.Join("\n      ", steps));
+            Thread.Sleep(4000); Docker("unpause"); paused = false;
+            bool again = Until(() => c.State == VpnState.Connected && Tunnel(), 25000);
+            Is($"{name}: it asks for a new code, does not say that the user made a mistake, and connects ({again}, {asked}, {refused})", again && asked == 2 && !refused); Is($"{name}: no copy with keys stays", Directory.GetFiles(runFolder).Length == 0);
+            if (!again) Console.WriteLine("      " + string.Join("\n      ", steps) + "\n" + File.ReadAllText(VpnConnection.LogFile(ProfileStore.Read(stay))));
+        }
+        finally { if (paused) Docker("unpause"); c.Stop(); await run; }
+        Is($"{name}: it stops", c.State == VpnState.Off && !Tunnel());
+    }
+    {   // One-time codes: after each kind of drop, no used code goes to the server, and nothing starts again just after a sign-in.
+        string path = "wifi 192.0.2.1", now = path; var c = new VpnConnection { PathTo = _ => now == "" ? null : now }; var steps = new List<string>(); int asked = 0;
+        c.Trace += m => { lock (steps) steps.Add($"{DateTime.Now:ss.fff} {m}"); }; c.Changed += () => { if (c.State == VpnState.NeedsSignIn) { asked++; c.SignIn("once", "test-pass", Random.Shared.Next(100000, 999999).ToString()); } };
+        int Bad() { lock (steps) return steps.Count(x => x.Contains("Verification Failed") || x.Contains("process-push-msg-failed")); } bool Back(int n) => Until(() => asked == n && c.State == VpnState.Connected && Tunnel(), 15000);
+        void Show(bool ok) { if (!ok) lock (steps) Console.WriteLine("      " + string.Join("\n      ", steps.TakeLast(60))); }
+        var run = c.RunAsync(ProfileStore.Read(stay), false); bool on = Back(1);
+        try
+        {
+            Docker("exec amluto-vpn-test pkill -USR1 -f [p]ort.1194"); bool back = Back(2); Is($"codes: after a drop, no used code is sent ({on}, {back}, asked {asked}, refused {Bad()})", on && back && Bad() == 0); Show(back && Bad() == 0);
+            Thread.Sleep(11000); int had = Bad(), ask = asked; c.Reconnect(); back = Back(ask + 1); Is($"codes: after sleep, no used code is sent ({back}, asked {asked - ask}, refused {Bad() - had})", back && Bad() == had); Show(back && Bad() == had);
+            had = Bad(); ask = asked; c.Reconnect(); Thread.Sleep(3000); Is("codes: a second wake event just after the sign-in changes nothing", c.State == VpnState.Connected && asked == ask && Bad() == had);
+            had = Bad(); ask = asked; now = ""; var t2 = c.NetworkChangedAsync(); Thread.Sleep(2500); now = path; await t2; Thread.Sleep(1500); Is("codes: a network that is away for a moment changes nothing", c.State == VpnState.Connected && asked == ask && Bad() == had);
+        }
+        finally { c.Stop(); await run; }
+    }
+    {   // Nobody tells the app about a change: the connection drops, and the second try must be without the old routes.
+        var c = new VpnConnection(); var steps = new List<string>(); c.Trace += m => { lock (steps) steps.Add(m); }; c.Changed += () => { if (c.State == VpnState.NeedsSignIn) c.SignIn("test", "test-pass", "123456"); };
+        var run = c.RunAsync(ProfileStore.Read(stay), false); bool on = Until(() => c.State == VpnState.Connected && Tunnel(), 9000), paused = false;
+        try
+        {
+            Docker("pause"); paused = true; bool lostIt = Until(() => c.State == VpnState.Reconnecting, 30000), gone = Until(() => !Tunnel(), 30000); Docker("unpause"); paused = false;
+            bool back = Until(() => c.State == VpnState.Connected && Tunnel(), 30000);
+            Is($"a drop without a network change: the old tunnel goes away, and the VPN comes back ({on}, {lostIt}, {gone}, {back})", on && lostIt && gone && back); if (!gone || !back) Console.WriteLine("      " + string.Join("\n      ", steps));
+        }
+        finally { if (paused) Docker("unpause"); c.Stop(); await run; }
+    }
+    File.Delete(stay);
+}
+else if (args.Length > 0)
 {
     Is("OpenVPN is found and new enough", OpenVpnInstall.Check().Problem is null);
-    async Task<(VpnConnection c, int prompts, int connected)> Go(string file, string[] codes, bool accept = false, bool stopAtPrompt = false, int hold = 1500, Func<Profile, Profile>? change = null, Action? whenOn = null, ProfileChange? with = null)
+    async Task<(VpnConnection c, int prompts, int connected)> Go(string file, string[] codes, bool accept = false, bool stopAtPrompt = false, int hold = 1500, Func<Profile, Profile>? change = null, Action? whenOn = null, ProfileChange? with = null, string user = "test", Func<string, bool>? lose = null)
     {
-        var c = new VpnConnection(); int prompts = 0, connected = 0; var left = new Queue<string>(codes); var trace = new List<string>(); var clock = System.Diagnostics.Stopwatch.StartNew();
+        var c = new VpnConnection { Lose = lose }; int prompts = 0, connected = 0; var left = new Queue<string>(codes); var trace = new List<string>(); var clock = System.Diagnostics.Stopwatch.StartNew();
         c.Trace += m => { lock (trace) trace.Add($"        {clock.ElapsedMilliseconds,6} {m}"); };
         c.Changed += () =>
         {
             if (c.State == VpnState.NeedsSignIn)
             {
                 prompts++;
-                if (stopAtPrompt || left.Count == 0) Task.Run(c.Stop); else c.SignIn("test", "test-pass", left.Dequeue());
+                if (stopAtPrompt || left.Count == 0) Task.Run(c.Stop); else c.SignIn(user, "test-pass", left.Dequeue());
             }
             if (c.State == VpnState.Connected && ++connected == 1) Task.Run(async () => { whenOn?.Invoke(); await Task.Delay(hold); c.Stop(); });
         };
@@ -119,6 +189,10 @@ if (args.Length > 0)
         int good = 0; for (int i = 0; i < 20; i++) { var r = await Go(F("test-concat.ovpn"), ["123456"], hold: 50); if (r.connected == 1 && r.c.State == VpnState.Off) good++; }
         Is($"{good} of 20 repeated connections work", good == 20);
     }
+    var lost = await Go(F("test-concat.ovpn"), ["123456"], lose: l => l.StartsWith(">HOLD")); Is("it connects also when the first line of OpenVPN gets lost", lost.connected == 1 && lost.prompts == 1 && lost.c.State == VpnState.Off);
+    var plain = await Go(F("test-plain.ovpn"), [""], user: "plain"); Is("a profile without a code connects with user name and password", plain.connected == 1 && plain.prompts == 1 && plain.c.State == VpnState.Off);
+    var plainWrong = await Go(F("test-plain.ovpn"), ["", ""], user: "nobody"); Is("without a code, a wrong sign-in asks again", plainWrong.connected == 0 && plainWrong.prompts == 3);
+    var cert = await Go(F("test-cert.ovpn"), []); Is("a profile with only a certificate connects and asks nothing", cert.connected == 1 && cert.prompts == 0 && cert.c.TunnelAddress == "10.99.98.2");
     var cancel = await Go(F("test-concat.ovpn"), [], stopAtPrompt: true);
     Is("cancel at the code field works", cancel.c.State == VpnState.Off && cancel.connected == 0);
 
@@ -169,7 +243,11 @@ if (args.Length > 0)
         string v = F($"test-verb-{m}.ovpn"); File.WriteAllText(v, File.ReadAllText(F($"test-{m}.ovpn")) + "\nverb 4\n");
         var r = await Go(v, ["123456"]); string log = File.ReadAllText(VpnConnection.LogFile(ProfileStore.Read(v))); File.Delete(v);
         string[] secrets = ["test-pass", "123456", Convert.ToBase64String("test-pass"u8), Convert.ToBase64String("123456"u8)];
-        Is($"{m}: a detailed log (verb 4) has no password or code", r.connected == 1 && log.Contains("Current Parameter Settings") && !secrets.Any(log.Contains));
+        // Each fact alone, so that a failure says what is wrong. The line of the log has no secret in it when "found" is empty.
+        string found = string.Join(", ", secrets.Select((x, i) => log.Contains(x) ? $"secret {i + 1}" : "").Where(x => x != ""));
+        Is($"{m}: with a detailed log (verb 4) it connects ({r.connected}, {r.c.State}, {r.c.Error})", r.connected == 1);
+        Is($"{m}: the log is detailed ({log.Length} characters)", log.Contains("Current Parameter Settings"));
+        Is($"{m}: a detailed log has no password or code ({found})", found == "");
     }
     string broken = F("test-broken.ovpn"); File.WriteAllText(broken, "client\nremote 127.0.0.1 1\nnot-an-option 1\n");
     var b = await Go(broken, []); Is("a broken profile gives its error: " + b.c.Error, b.c.State == VpnState.Failed && b.c.Error!.Contains("not-an-option")); File.Delete(broken);
@@ -177,3 +255,5 @@ if (args.Length > 0)
 }
 Directory.Delete(data, true);
 Console.WriteLine(bad == 0 ? "ALL PASSED" : $"{bad} FAILED"); return bad;
+
+sealed class FakeWeb(Func<HttpResponseMessage> answer) : HttpMessageHandler { protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken t) => Task.FromResult(answer()); }

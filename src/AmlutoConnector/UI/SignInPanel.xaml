@@ -1,6 +1,7 @@
 <UserControl x:Class="AmlutoConnector.UI.SignInPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:AmlutoConnector.UI" Focusable="False">
   <StackPanel>
-    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource Bad}" Margin="0,8,0,0" FontSize="13" Visibility="{Binding HasMessage, Converter={StaticResource Vis}}" AutomationProperties.LiveSetting="Assertive"/>
+    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource Bad}" Margin="0,8,0,0" FontSize="13" Visibility="{Binding HasMessage, Converter={StaticResource Vis}}" ui:Live.Say="Assertive"/>
+    <Button Content="{ui:T 'Allow this user'}" Style="{StaticResource Main}" Margin="0,10,0,0" Click="AllowClick" Visibility="{Binding NeedsApproval, Converter={StaticResource Vis}, FallbackValue=Collapsed}"/>
     <StackPanel Visibility="{Binding ShowSignIn, Converter={StaticResource Vis}}">
       <StackPanel Visibility="{Binding ShowUser, Converter={StaticResource Vis}}" Margin="0,8,0,0"><TextBlock Text="{ui:T 'User name'}" Style="{StaticResource Sub}"/><TextBox x:Name="User" AutomationProperties.Name="{ui:T 'User name'}"/></StackPanel>
       <StackPanel Visibility="{Binding ShowPassword, Converter={StaticResource Vis}}" Margin="0,8,0,0"><TextBlock x:Name="PassLabel" Text="{ui:T 'Password'}" Style="{StaticResource Sub}"/><PasswordBox x:Name="Pass" AutomationProperties.Name="{ui:T 'Password'}"/>

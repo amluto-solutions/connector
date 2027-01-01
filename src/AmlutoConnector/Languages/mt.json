@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Il-profil għandu żball: {0}",
  "The server name was not found. Check your internet connection.": "L-isem tas-server ma nstabx. Iċċekkja l-konnessjoni tal-internet tiegħek.",
  "Language": "Lingwa",
- "Same as Windows": "L-istess bħal Windows"
+ "Same as Windows": "L-istess bħal Windows",
+ "Add from a web link": "Żid minn link tal-web",
+ "Web link": "Link tal-web",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Waħħal il-link mill-amministratur tal-VPN tiegħek. Jibda b'https:// jew openvpn://.",
+ "Get the profile": "Ikseb il-profil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "L-app ma tistax tuża dan il-link. Irid jibda b'https:// jew openvpn://import-profile/.",
+ "Asking the server…": "Qed nistaqsu lis-server…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Is-server ċaħad il-link ({0}). Il-link jista' jkun qadim wisq, jew diġà intuża. Itlob wieħed ġdid mingħand l-amministratur tal-VPN tiegħek.",
+ "The app cannot trust this server: its certificate is not valid.": "L-app ma tistax tafda dan is-server: iċ-ċertifikat tiegħu mhux validu.",
+ "This link does not give a VPN profile.": "Dan il-link ma jagħtix profil tal-VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Is-server ma wieġebx. Iċċekkja l-link u l-konnessjoni tal-internet tiegħek.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "L-OpenVPN ma jippermettix lil dan l-utent ta' Windows jibda dan il-profil. Amministratur irid jippermetti dan darba waħda.",
+ "Allow this user?": "Tippermetti lil dan l-utent?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Dan iżid lil {0} mal-grupp “{1}” fuq dan il-PC. Windows jitlob amministratur.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Utent f'dan il-grupp jista' jibda kwalunkwe profil tal-VPN. Profil tal-VPN jista' jibdel is-settings tan-netwerk u jibgħat it-traffiku tal-internet ta' dan il-PC permezz ta' server ieħor. Ippermetti biss lil utent li tafda.",
+ "Allow this user": "Ippermetti dan l-utent",
+ "Not allowed": "Mhux permess",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows ma setax iżid l-utent mal-grupp. Itlob lill-amministratur ta' dan il-PC biex iżidek mal-grupp “{0}”."
 }

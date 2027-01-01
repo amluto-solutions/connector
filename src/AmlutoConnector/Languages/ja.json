@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "プロファイルにエラーがあります: {0}",
  "The server name was not found. Check your internet connection.": "サーバー名が見つかりません。インターネット接続を確認してください。",
  "Language": "言語",
- "Same as Windows": "Windows と同じ"
+ "Same as Windows": "Windows と同じ",
+ "Add from a web link": "Webリンクから追加",
+ "Web link": "Webリンク",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "VPN 管理者から受け取ったリンクを貼り付けてください。https:// または openvpn:// で始まります。",
+ "Get the profile": "プロファイルを取得",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "このリンクは使用できません。https:// または openvpn://import-profile/ で始まる必要があります。",
+ "Asking the server…": "サーバーに問い合わせ中…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "サーバーがリンクを拒否しました ({0})。リンクが古いか、すでに使用済みの可能性があります。VPN 管理者に新しいリンクを依頼してください。",
+ "The app cannot trust this server: its certificate is not valid.": "このサーバーは信頼できません。証明書が無効です。",
+ "This link does not give a VPN profile.": "このリンクからは VPN プロファイルを取得できません。",
+ "The server did not answer. Check the link and your internet connection.": "サーバーから応答がありません。リンクとインターネット接続を確認してください。",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN は、この Windows ユーザーがこのプロファイルを開始することを許可しません。管理者が一度だけ許可する必要があります。",
+ "Allow this user?": "このユーザーを許可しますか？",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "この PC の「{1}」グループに {0} を追加します。Windows が管理者の許可を求めます。",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "このグループのユーザーは、どの VPN プロファイルも開始できます。VPN プロファイルは、ネットワーク設定を変更したり、この PC のインターネット通信を別のサーバー経由で送信したりできます。信頼できるユーザーだけを許可してください。",
+ "Allow this user": "このユーザーを許可",
+ "Not allowed": "許可されていません",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows はユーザーをグループに追加できませんでした。この PC の管理者に「{0}」グループへの追加を依頼してください。"
 }

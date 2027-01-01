@@ -48,7 +48,7 @@ You need Windows 11, 64-bit, and OpenVPN 2.7 or later. .NET is included.
 **Windows may say "Windows protected your PC".** The files have no paid signing certificate, so Windows does not know them until enough people have used them. To be sure that a file is ours, compare its SHA-256 with `SHA256SUMS.txt` on the release page:
 
 ```powershell
-Get-FileHash .\AmlutoConnector-1.0.0-setup.exe
+Get-FileHash .\AmlutoConnector-1.1.0-setup.exe
 ```
 
 For a silent installation use `/S`. Add `/STOPGUI` to stop OpenVPN GUI from starting automatically.

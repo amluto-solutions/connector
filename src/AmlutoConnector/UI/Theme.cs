@@ -9,6 +9,9 @@ namespace AmlutoConnector.UI;
 /// <summary>Light and dark colours. "system" follows Windows, also while the app runs.</summary>
 public static class Theme
 {
+    /// <summary>The main screen without the taskbar. The tests put a smaller one here.</summary>
+    public static Func<System.Windows.Rect> Screen { get; set; } = () => System.Windows.SystemParameters.WorkArea;
+
     public static bool Dark { get; private set; }
     static string _choice = "system";
 
@@ -42,6 +45,28 @@ public static class Theme
 
     [DllImport("user32.dll")] static extern bool RedrawWindow(IntPtr window, IntPtr area, IntPtr region, uint how);
     public static void Redraw(Window w) => RedrawWindow(new WindowInteropHelper(w).Handle, IntPtr.Zero, IntPtr.Zero, 0x85);   // invalidate, erase, with all children
+
+    /// <summary>
+    /// Windows can answer "done" to Topmost and do nothing, for example after the small window closed while another program has the focus.
+    /// The request works when the opposite one comes first.
+    /// </summary>
+    public static void EnsureOnTop(Window w)
+    {
+        IntPtr h = new WindowInteropHelper(w).Handle; const uint stay = 0x13;   // no move, no size, no focus
+        if (h == IntPtr.Zero || IsOnTop(h)) return;
+        SetWindowPos(h, -2, 0, 0, 0, 0, stay); SetWindowPos(h, -1, 0, 0, 0, 0, stay);
+    }
+    /// <summary>The taskbar button flashes, and then stays marked until the user opens the window.</summary>
+    public static void Flash(Window w, bool on)
+    {
+        var f = new FlashInfo { Size = Marshal.SizeOf<FlashInfo>(), Window = new WindowInteropHelper(w).Handle, How = on ? 14 : 0, Count = on ? 3 : 0 };   // 14: the taskbar button, until the window is in front
+        if (f.Window != IntPtr.Zero) FlashWindowEx(ref f);
+    }
+    struct FlashInfo { public int Size; public IntPtr Window; public int How, Count, Time; }
+    [DllImport("user32.dll")] static extern bool FlashWindowEx(ref FlashInfo f);
+    public static bool IsOnTop(IntPtr h) => (GetWindowLong(h, -20) & 8) != 0;
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int width, int height, uint how);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int index);
 
     /// <summary>Gives the Windows title bar the same light or dark look.</summary>
     public static void Frame(Window w)

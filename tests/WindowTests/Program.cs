@@ -8,7 +8,19 @@ static class P
     static IEnumerable<T> All<T>(DependencyObject o) where T : DependencyObject { for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); if (c is T t) yield return t; foreach (var x in All<T>(c)) yield return x; } }
     static Button? Btn(DependencyObject o, string text) => All<Button>(o).FirstOrDefault(b => b.IsVisible && b.Content as string == text);
     [System.Runtime.InteropServices.DllImport("advapi32.dll")] static extern int RegOverridePredefKey(IntPtr key, IntPtr with);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetTopWindow(IntPtr h);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint how);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int index);
+    /// <summary>The place of a window on the screen, from the front. The property Topmost alone does not show what Windows did.</summary>
+    static int PlaceOf(IntPtr window) { int n = 0; for (var h = GetTopWindow(IntPtr.Zero); h != IntPtr.Zero && n < 5000; h = GetWindow(h, 2), n++) if (h == window) return n; return -1; }
     static Button? Named(DependencyObject o, string name) => All<Button>(o).FirstOrDefault(b => b.IsVisible && System.Windows.Automation.AutomationProperties.GetName(b) == name);
+    /// <summary>Puts a profile in the state after the OpenVPN service refused this Windows user.</summary>
+    static void Refuse(ProfileVm p)
+    {
+        var no = new VpnConnection(); void Put(string name, object v) => typeof(VpnConnection).GetProperty(name)!.SetValue(no, v);
+        Put("State", VpnState.Failed); Put("NeedsApproval", true); Put("Error", L.T("OpenVPN does not let this Windows user start this profile. An administrator must allow it one time."));
+        typeof(ProfileVm).GetField("_c", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(p, no); p.All(); Pump(120);
+    }
     static void Press(Button b) { b.RaiseEvent(new(Button.ClickEvent)); Pump(80); }
     static RenderTargetBitmap Picture(FrameworkElement e) { var r = new RenderTargetBitmap((int)e.ActualWidth * 2, (int)e.ActualHeight * 2, 192, 192, PixelFormats.Pbgra32); var v = new DrawingVisual(); using (var c = v.RenderOpen()) { c.DrawRectangle((Brush)Application.Current.Resources["Back"], null, new(0, 0, e.ActualWidth, e.ActualHeight)); c.DrawRectangle(new VisualBrush(e) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, new(0, 0, e.ActualWidth, e.ActualHeight)); } r.Render(v); return r; }
     static void Save(FrameworkElement e, string file) { var p = new PngBitmapEncoder(); p.Frames.Add(BitmapFrame.Create(Picture(e))); using var f = File.Create(file); p.Save(f); }
@@ -45,7 +57,7 @@ static class P
         main.Open(alpha); Pump(100); foreach (var x in All<Expander>(main)) x.IsExpanded = true;
         foreach (var (code, _) in L.All.Where((_, n) => n % parts == part))
         {
-            L.Use(code); Theme.Start("dark"); var words = L.Read(code);
+            L.Use(code); Theme.Start("dark"); var words = L.Read(code); Refuse(alpha);
             for (int i = 0; i < views.Length; i++)
             {
                 foreach (var v in views) v.Visibility = v == views[i] ? Visibility.Visible : Visibility.Collapsed; Pump(40); Scan((FrameworkElement)main.Content, code + " view " + i);
@@ -145,6 +157,22 @@ static class P
         Is("the user name was not saved", !alpha.HasUser && !File.ReadAllText(Path.Combine(work, "data", "settings.json")).Contains("anna")); alpha.Disconnect(); for (int i = 0; i < 100 && alpha.IsActive; i++) Pump(50); Is("cancel stops it", !alpha.IsActive && big.Look != AmlutoConnector.UI.Look.Working);
 
         Is("on top is off at first", !main.Topmost); model.Settings.OnTop = true; model.All(); Is("on top works without a connection", main.Topmost && model.KeepOnTop); main.WindowState = WindowState.Maximized; Pump(150); bool full = main.Topmost; model.All(); Is("a maximized window is not on top", !full && !main.Topmost); main.WindowState = WindowState.Normal; Pump(150); Is("on top comes back with the normal size", main.Topmost);
+        {   // After a drop the user must see the app and the question for a new code again.
+            var field = typeof(ProfileVm).GetField("_c", BindingFlags.NonPublic | BindingFlags.Instance)!; var earlier = field.GetValue(alpha); var vpn = new VpnConnection(); field.SetValue(alpha, vpn); var tops = new List<string>();
+            foreach (var state in new[] { VpnState.Connecting, VpnState.Connected, VpnState.Reconnecting, VpnState.NeedsSignIn, VpnState.Reconnecting, VpnState.Connected })
+            { typeof(VpnConnection).GetProperty("State")!.SetValue(vpn, state); model.All(); Pump(30); tops.Add($"{state} {main.Topmost}"); }
+            // The window of another program covers the app, as a browser does while the VPN is on.
+            using (var cover = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("powershell.exe", "-NoProfile -Command \"Add-Type -AssemblyName System.Windows.Forms; $f = New-Object Windows.Forms.Form; $f.WindowState = 'Maximized'; $f.Text = 'cover'; $t = New-Object Windows.Forms.Timer; $t.Interval = 8000; $t.add_Tick({ $f.Close() }); $t.Start(); $f.add_Shown({ $f.Activate() }); [void]$f.ShowDialog()\"") { CreateNoWindow = true })!)
+            {
+                IntPtr mine = new System.Windows.Interop.WindowInteropHelper(main).Handle, other = IntPtr.Zero; for (int i = 0; i < 60 && other == IntPtr.Zero; i++) { Pump(100); cover.Refresh(); other = cover.MainWindowHandle; }
+                Pump(500); int a0 = PlaceOf(mine), b0 = PlaceOf(other); string seen = $"at first app {a0}, other {b0}, real top {(GetWindowLong(mine, -20) & 8) != 0}";
+                foreach (var state in new[] { VpnState.Reconnecting, VpnState.NeedsSignIn }) { typeof(VpnConnection).GetProperty("State")!.SetValue(vpn, state); model.StateChanged(alpha); Pump(200); seen += $"; {state}: app {PlaceOf(mine)}, other {PlaceOf(other)}, real top {(GetWindowLong(mine, -20) & 8) != 0}"; }
+                Is($"after a drop the app is in front of the window of another program ({seen})", other != IntPtr.Zero && PlaceOf(mine) < PlaceOf(other)); if (!cover.HasExited) cover.Kill();
+                typeof(VpnConnection).GetProperty("State")!.SetValue(vpn, VpnState.Connected); model.All();
+            }
+            field.SetValue(alpha, earlier); alpha.All(); model.All();
+            Is($"the window is on top in each state but Connected ({string.Join(", ", tops)})", tops.All(x => x.EndsWith("True") != x.StartsWith("Connected")) && main.Topmost);
+        }
         small.Open(); Pump(150); Is("the small window has a Close button", Named(small, "Close") is not null); small.RaiseDeactivated(); Is("the small window stays open", small.IsVisible); Save((FrameworkElement)small.Content, Path.Combine(shots, "small.png"));
         Press(Named(small, "Close")!); Is("Close hides it", !small.IsVisible);
         model.Settings.OnTop = false; model.All(); Is("on top goes off", !main.Topmost); small.Open(); Pump(100); small.RaiseDeactivated(); Is("without the setting the small window goes away", !small.IsVisible);
@@ -191,7 +219,13 @@ static class P
         }
         model.CheckInstall(); Is("a new look finds OpenVPN", !model.HasProblem); model.Use(real with { State = InstallState.TooOld, Version = new(2, 6, 1) });
         bool ready = false; model.Ready += () => ready = true; Pump(3600); Is("the message goes away by itself", !model.HasProblem && ready && Btn(main, "Get OpenVPN") is null);
-        small.Message(1); Pump(300); Is("a message shows without taking the focus", small.IsVisible && small.IsMessage && !small.IsActive); small.RaiseDeactivated(); Is("it stays when another window is used", small.IsVisible); Pump(1400); Is("then it goes away", !small.IsVisible || small.IsMouseOver);
+        small.Message(1); Pump(300); Is($"a message shows without taking the focus (visible {small.IsVisible}, message {small.IsMessage}, active {small.IsActive}, main active {main.IsActive})", small.IsVisible && small.IsMessage && !small.IsActive); small.RaiseDeactivated(); Is("it stays when another window is used", small.IsVisible); Pump(1400); Is("then it goes away", !small.IsVisible || small.IsMouseOver);
+        {
+            var ask = model.Profiles[0]; var field = typeof(ProfileVm).GetField("_c", BindingFlags.NonPublic | BindingFlags.Instance)!; var earlier = field.GetValue(ask); var vpn = new VpnConnection(); field.SetValue(ask, vpn);
+            var put = typeof(VpnConnection).GetProperty("State")!; put.SetValue(vpn, VpnState.NeedsSignIn); model.All(); small.Away(); small.Message(1); Pump(2600); bool waits = small.IsVisible;
+            put.SetValue(vpn, VpnState.Connected); model.All(); Pump(1600); Is($"the small window stays while it asks for a code, and goes away after that ({waits}, {small.IsVisible})", waits && !small.IsVisible);
+            field.SetValue(ask, earlier); ask.All(); model.All();
+        }
         main.ShowSettings(); Pump(80); var sec = Part<TextBlock>("Seconds"); Is("the message is 5 seconds at first", sec.Text == "5 s"); for (int i = 0; i < 7; i++) Named(main, "Less time")!.RaiseEvent(new(Button.ClickEvent)); Is("0 is off", sec.Text == "Off" && model.Settings.MessageSeconds == 0); Press(Named(main, "More time")!); Is("the time is saved", sec.Text == "1 s" && Settings.Load().MessageSeconds == 1);
         typeof(MainWindow).GetMethod("SettingsClick", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(main, [main, new RoutedEventArgs()]); Pump(150); Save((FrameworkElement)main.Content, Path.Combine(shots, "settings-dark.png")); Theme.Apply("light"); Pump(150); Save((FrameworkElement)main.Content, Path.Combine(shots, "settings-light.png"));
         foreach (string look in new[] { "light", "dark" }) { Theme.Apply(look); main.Height = 900; main.ShowAbout(); Pump(200); Save((FrameworkElement)main.Content, Path.Combine(shots, $"about-{look}.png")); main.ShowSettings(); Pump(100); Save((FrameworkElement)main.Content, Path.Combine(shots, $"settings-{look}.png")); main.Open(alpha); foreach (string b in new[] { "OptionsBox", "HistoryBox", "LogBox" }) Part<Expander>(b).IsExpanded = false; Pump(100); Save((FrameworkElement)main.Content, Path.Combine(shots, $"closed-{look}.png")); }
@@ -199,6 +233,49 @@ static class P
         Is("About shows the app icon and the Amluto logo", Part<Image>("AppIcon") is { ActualWidth: > 50, Source: BitmapSource { PixelWidth: 256 } } && Part<Image>("Logo").ActualWidth > 80);
         Press(Btn(main, "Check for updates")!); for (int i = 0; i < 200 && !Part<Button>("CheckNow").IsEnabled; i++) Pump(50); Console.WriteLine("      update check says: " + Part<TextBlock>("UpdateText").Text); Is("the update check answers", Part<Button>("CheckNow").IsEnabled && !Part<TextBlock>("UpdateText").Text.StartsWith("Asking"));
         Is("the report link has no private data", !Links.Report("1", "2").Contains(Environment.UserName, StringComparison.OrdinalIgnoreCase) && Links.Report("1", "2").StartsWith("https://github.com/amluto-solutions/connector/issues/new?"));
+
+        // Keyboard, screen reader and a scale of 200 %. A screen of 1920 x 1080 then has 960 x 516 units without the taskbar.
+        string profile = "client\nremote vpn.example.com 1194\n", given = "https://h.example/token"; var normal = Theme.Screen; Theme.Screen = () => new(0, 0, 960, 516); alpha.SaveUser = true;
+        void Works(string what, Window w) { var f = Access.Faults(w, Pump); foreach (string x in f.Distinct().Take(12)) Console.WriteLine("      " + x); Is($"keyboard and screen reader: {what} ({Access.Count} controls)", f.Count == 0); }
+        var told = new List<string>(); Live.Said += told.Add;
+        var low = new MainWindow(model); low.Show(); Pump(200); Is($"at 200 % the window fits on a small screen ({low.ActualHeight} units)", low.ActualHeight <= 516);
+        var broken = Btn(low, "Settings")!; broken.IsTabStop = false; broken.Content = ""; Pump(50); var found = Access.Faults(low, Pump); Is($"the check itself finds a broken button ({found.Count} faults)", found.Any(x => x.StartsWith("no name")) && found.Any(x => x.StartsWith("the Tab key"))); broken.IsTabStop = true; broken.Content = "Settings"; Pump(50);
+        Works("profiles", low); low.Open(alpha); Pump(100); foreach (var x in All<Expander>(low)) if (x.IsVisible) x.IsExpanded = true; Pump(200); Works("one profile, all sections open", low); Save((FrameworkElement)low.Content, Path.Combine(shots, "scale-200.png"));
+        low.ShowSettings(); Pump(100); foreach (var x in All<Expander>(low)) if (x.IsVisible) x.IsExpanded = true; Pump(200); Works("settings", low); low.ShowAbout(); Pump(100); Works("about", low);
+        model.Toggle(alpha, low); low.Open(alpha); Pump(500); Works($"sign-in ({alpha.Status})", low); low.Hide(); small.Open(); Pump(200); Works("small window with the sign-in", small); Is($"at 200 % the small window fits ({small.ActualHeight:0} units)", small.ActualHeight <= 500 && small.Top >= 0); small.Away();
+        alpha.Disconnect(); for (int i = 0; i < 100 && alpha.IsActive; i++) Pump(50); Theme.Screen = normal;
+
+        // OpenVPN refused this Windows user. The button explains it first, and connects after an administrator said yes.
+        int questions = 0; var reply = ApprovalResult.Refused; var realAsk = UserApproval.Ask; UserApproval.Ask = () => { questions++; return Task.FromResult(reply); };
+        main.Show(); Is("no approval button in normal use", Btn(main, "Allow this user") is null); Refuse(alpha); main.Open(alpha); Pump(100); Works("a user that needs approval", main); Save((FrameworkElement)main.Content, Path.Combine(shots, "approval.png"));
+        void Approve(string? press) { asked = null; Answer(press); Press(Btn(main, "Allow this user")!); Pump(300); }
+        Approve(null); Is("the question explains what the group can do", asked?.Contains("any VPN profile") == true && asked.Contains(UserApproval.Group) && questions == 0);
+        Approve("Allow this user"); Is("a no in the Windows question changes nothing", questions == 1 && alpha.NeedsApproval && !alpha.IsActive);
+        reply = ApprovalResult.Failed; asked = null; Answer("Allow this user"); var later = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) }; later.Tick += (_, _) => { if (app.Windows.OfType<Window>().FirstOrDefault(w => w.Owner == main) is { } q) { later.Stop(); asked = string.Join(" ", All<TextBlock>(q).Select(x => x.Text)); q.Close(); } }; later.Start(); Press(Btn(main, "Allow this user")!); Pump(600); Is("an error of Windows gives a clear text", asked?.Contains("could not add the user") == true);
+        reply = ApprovalResult.Allowed; Approve("Allow this user"); Is("after the approval it connects at once", questions == 3 && alpha.IsActive && !alpha.NeedsApproval); alpha.Disconnect(); for (int i = 0; i < 100 && alpha.IsActive; i++) Pump(50); UserApproval.Ask = realAsk;
+        Is("only the refusal of the service asks for approval", UserApproval.IsNeeded(0x20000001, "0x20000001 You have specified a config file location (a relative to b) that requires admin approval. This error may be avoided") && !UserApproval.IsNeeded(0x20000001, "GetStartupData") && !UserApproval.IsNeeded(5, "admin approval"));
+        Is("only a person can be allowed, not a group", UserApproval.Allow("S-1-1-0", "x") == 87 && UserApproval.Allow("S-1-5-32-545", "x") == 87 && UserApproval.Allow("nonsense", "x") == 87);
+
+        // A profile from a web link. A timer works in the question window, because that window blocks.
+        var said = new List<string>(); List<string>? linkFaults = null;
+        void Link(params string[] texts)
+        {
+            int step = 0; var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) }; t.Tick += (_, _) =>
+            {
+                if (app.Windows.OfType<Window>().FirstOrDefault(w => w.IsVisible && w.Owner == main) is not { } w) { t.Stop(); return; }
+                asked = string.Join("\n", All<TextBlock>(w).Where(x => x.IsVisible).Select(x => x.Text)); if (step > 0) said.Add(asked);
+                if (step == texts.Length) { t.Stop(); if (Btn(w, "Get the profile") is not null) { linkFaults = Access.Faults(w, Pump); Save((FrameworkElement)w.Content, Path.Combine(shots, "web-link.png")); w.Close(); } return; }
+                All<TextBox>(w).First().Text = texts[step++]; Btn(w, "Get the profile")?.RaiseEvent(new(Button.ClickEvent));
+            }; t.Start(); Press(Btn(main, "Add from a web link")!); Pump(200);
+        }
+        int answers = 0; main.Show(); typeof(MainWindow).GetMethod("BackClick", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(main, [main, new RoutedEventArgs()]); Pump(100);
+        WebImport.Connection = () => new Web(() => new(answers++ == 0 ? System.Net.HttpStatusCode.Gone : System.Net.HttpStatusCode.OK) { Content = new System.Net.Http.StringContent(profile) });
+        told.Clear(); int had = model.Profiles.Count; Link("http://h.example/x", given); Is("a web link: a wrong link and a refused link give a clear text", said.Count == 2 && said[0].Contains("cannot use this link") && said[1].Contains("410") && model.Profiles.Count == had);
+        Is($"a screen reader gets each new text ({told.Count})", told.Any(x => x.Contains("cannot use this link")) && told.Any(x => x.StartsWith("Asking")) && told.Any(x => x.Contains("410")));
+        told.Clear(); main.Open(alpha); Part<Expander>("OptionsBox").IsExpanded = true; Pump(100); Part<TextBox>("OptUser").SetCurrentValue(TextBox.TextProperty, ""); Press(Btn(main, "Save sign-in")!); Is("a screen reader gets the error in the options", told.Contains("Type the user name first.")); typeof(MainWindow).GetMethod("BackClick", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(main, [main, new RoutedEventArgs()]); Pump(80);
+        foreach (string x in linkFaults ?? ["no window"]) Console.WriteLine("      " + x); Is("keyboard and screen reader: web link", linkFaults is { Count: 0 });
+        Link("openvpn://import-profile/" + given); var web = model.Profiles.FirstOrDefault(p => p.Name == "h.example"); Is("a web link adds the profile", model.Profiles.Count == had + 1 && web is not null && File.ReadAllText(web.Profile.Path) == profile);
+        Is("the link is in no file of the app", !Directory.GetFiles(Path.Combine(work, "data"), "*", SearchOption.AllDirectories).Any(f => File.ReadAllText(f).Contains("token")) && Directory.GetDirectories(Path.Combine(work, "data"), "import-*").Length == 0); if (web is not null) model.Delete(web);
 
         // Everything goes out to a zip, the app becomes empty, and everything comes back.
         model.Settings.For(alpha.Profile.Id).Name = "Home & away"; model.Settings.For(alpha.Profile.Id).UserName = "anna"; alpha.SaveUser = true; alpha.AutoConnect = true; string was = Names(); int first = model.Profiles.IndexOf(alpha);
@@ -217,3 +294,4 @@ static class P
     }
     static void RaiseDeactivated(this Window w) { typeof(Window).GetMethod("OnDeactivated", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(w, [EventArgs.Empty]); Pump(60); }
 }
+sealed class Web(Func<System.Net.Http.HttpResponseMessage> answer) : System.Net.Http.HttpMessageHandler { protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage r, CancellationToken t) => Task.FromResult(answer()); }

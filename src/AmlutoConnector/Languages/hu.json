@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "A profilban hiba van: {0}",
  "The server name was not found. Check your internet connection.": "A kiszolgálónév nem található. Ellenőrizze az internetkapcsolatot.",
  "Language": "Nyelv",
- "Same as Windows": "Mint a Windows"
+ "Same as Windows": "Mint a Windows",
+ "Add from a web link": "Hozzáadás webes hivatkozásból",
+ "Web link": "Webes hivatkozás",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Illessze be a VPN-rendszergazdától kapott hivatkozást. Kezdete: https:// vagy openvpn://.",
+ "Get the profile": "Profil lekérése",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Az alkalmazás nem tudja használni ezt a hivatkozást. A hivatkozásnak így kell kezdődnie: https:// vagy openvpn://import-profile/.",
+ "Asking the server…": "Kiszolgáló lekérdezése…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "A kiszolgáló elutasította a hivatkozást ({0}). Lehet, hogy a hivatkozás túl régi, vagy már felhasználták. Kérjen újat a VPN-rendszergazdától.",
+ "The app cannot trust this server: its certificate is not valid.": "Az alkalmazás nem bízhat meg ebben a kiszolgálóban: a tanúsítványa nem érvényes.",
+ "This link does not give a VPN profile.": "Ez a hivatkozás nem ad VPN-profilt.",
+ "The server did not answer. Check the link and your internet connection.": "A kiszolgáló nem válaszolt. Ellenőrizze a hivatkozást és az internetkapcsolatot.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "Az OpenVPN nem engedi, hogy ez a Windows-felhasználó elindítsa ezt a profilt. A rendszergazdának egyszer engedélyeznie kell.",
+ "Allow this user?": "Engedélyezi ezt a felhasználót?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Ez hozzáadja a(z) {0} felhasználót a(z) „{1}” csoporthoz ezen a számítógépen. A Windows rendszergazdai jóváhagyást kér.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Az ebbe a csoportba tartozó felhasználó bármely VPN-profilt elindíthat. A VPN-profil módosíthatja a hálózati beállításokat, és a számítógép internetforgalmát egy másik kiszolgálón keresztül küldheti. Csak olyan felhasználót engedélyezzen, akiben megbízik.",
+ "Allow this user": "Felhasználó engedélyezése",
+ "Not allowed": "Nem engedélyezett",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "A Windows nem tudta hozzáadni a felhasználót a csoporthoz. Kérje meg ennek a számítógépnek a rendszergazdáját, hogy vegye fel a(z) „{0}” csoportba."
 }

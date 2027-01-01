@@ -2,7 +2,7 @@
         Title="Amluto Connector" Width="330" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize" FontFamily="Aptos, Segoe UI" FontSize="14" Foreground="{DynamicResource Text}" UseLayoutRounding="True">
   <Border Background="{DynamicResource Back}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10"><Grid>
     <Button Click="CloseClick" HorizontalAlignment="Right" VerticalAlignment="Top" BorderThickness="0" Padding="8,7" Margin="0,2,2,0" AutomationProperties.Name="{ui:T 'Close'}" ToolTip="{ui:T 'Close this window. The VPN does not change.'}"><TextBlock Text="&#xE711;" Style="{StaticResource Glyph}" FontSize="10" Foreground="{DynamicResource Soft}"/></Button>
-    <StackPanel Margin="16,26,16,12">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,26,0,0"><StackPanel Margin="16,0,16,12">
       <StackPanel Margin="0,0,0,12" Visibility="{Binding HasProblem, Converter={StaticResource Vis}}"><TextBlock Text="{Binding ProblemTitle}" FontWeight="Bold" Foreground="{DynamicResource Bad}"/><Button Content="{Binding Remedy}" Click="RepairClick" Margin="0,8,0,0"/></StackPanel>
       <TextBlock Text="{ui:T 'No profiles yet.'}" Visibility="{Binding IsEmpty, Converter={StaticResource Vis}}"/>
       <StackPanel x:Name="One" DataContext="{Binding Main}"><DockPanel x:Name="Row"><ui:SwitchBox DockPanel.Dock="Right" ShowsState="True" Style="{StaticResource Switch}" IsChecked="{Binding IsOn, Mode=OneWay}" Switched="ToggleClick" AutomationProperties.Name="{Binding Name, Converter={StaticResource Say}, ConverterParameter='Connect {0}'}"/><ui:ConnectorMark DockPanel.Dock="Left" Width="32" Height="29" Margin="0,0,11,0"/><StackPanel><TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Status}" Style="{StaticResource Status}"/></StackPanel></DockPanel>
@@ -11,5 +11,5 @@
         <ui:InfoPanel x:Name="Info" Margin="0,8,0,0" Visibility="Collapsed"/></StackPanel>
       <DockPanel Margin="-4,8,-4,0"><Button x:Name="InfoButton" Style="{StaticResource Link}" Click="InfoClick" Visibility="{Binding Main.ShowTraffic, Converter={StaticResource Vis}, FallbackValue=Collapsed}" AutomationProperties.Name="{ui:T 'Info'}"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE946;" Style="{StaticResource Glyph}" Margin="0,0,6,0"/><TextBlock x:Name="InfoText" Text="{ui:T 'Info'}"/></StackPanel></Button>
         <Button Style="{StaticResource Link}" Click="OpenClick" HorizontalAlignment="Right" AutomationProperties.Name="{ui:T 'Open in app'}" ToolTip="{ui:T 'Options, graph, history and log'}"><StackPanel Orientation="Horizontal"><TextBlock Text="{ui:T 'Open in app'}"/><TextBlock Text="&#xE8A7;" Style="{StaticResource Glyph}" FontSize="12" Margin="7,0,0,0"/></StackPanel></Button></DockPanel>
-    </StackPanel></Grid></Border>
+    </StackPanel></ScrollViewer></Grid></Border>
 </Window>

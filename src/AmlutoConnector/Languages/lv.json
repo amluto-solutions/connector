@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profilā ir kļūda: {0}",
  "The server name was not found. Check your internet connection.": "Servera nosaukums nav atrasts. Pārbaudiet interneta savienojumu.",
  "Language": "Valoda",
- "Same as Windows": "Tāda pati kā Windows"
+ "Same as Windows": "Tāda pati kā Windows",
+ "Add from a web link": "Pievienot no tīmekļa saites",
+ "Web link": "Tīmekļa saite",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Ielīmējiet no VPN administratora saņemto saiti. Tā sākas ar https:// vai openvpn://.",
+ "Get the profile": "Iegūt profilu",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Lietotne nevar izmantot šo saiti. Tai jāsākas ar https:// vai openvpn://import-profile/.",
+ "Asking the server…": "Jautā serverim…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Serveris noraidīja saiti ({0}). Saite, iespējams, ir novecojusi vai jau izmantota. Lūdziet VPN administratoram jaunu saiti.",
+ "The app cannot trust this server: its certificate is not valid.": "Lietotne nevar uzticēties šim serverim: tā sertifikāts nav derīgs.",
+ "This link does not give a VPN profile.": "Šī saite nenodrošina VPN profilu.",
+ "The server did not answer. Check the link and your internet connection.": "Serveris neatbildēja. Pārbaudiet saiti un interneta savienojumu.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN neļauj šim Windows lietotājam palaist šo profilu. Administratoram tas vienreiz jāatļauj.",
+ "Allow this user?": "Vai atļaut šo lietotāju?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Tas pievieno {0} grupai „{1}“ šajā datorā. Windows pieprasa administratora apstiprinājumu.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Šīs grupas lietotājs var palaist jebkuru VPN profilu. VPN profils var mainīt tīkla iestatījumus un nosūtīt šī datora interneta datu plūsmu caur citu serveri. Atļaujiet tikai tādu lietotāju, kuram uzticaties.",
+ "Allow this user": "Atļaut šo lietotāju",
+ "Not allowed": "Nav atļauts",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows nevarēja pievienot lietotāju grupai. Lūdziet šī datora administratoram pievienot jūs grupai „{0}“."
 }

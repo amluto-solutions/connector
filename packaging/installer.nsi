@@ -8,9 +8,14 @@ Unicode true
 !include x64.nsh
 !include FileFunc.nsh
 
-!define NAME "Amluto Connector"
+!ifdef TEST_NAME   ; only for tests/setup-check.ps1, next to an installed app
+  !define NAME "${TEST_NAME}"
+  !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AmlutoConnectorTest"
+!else
+  !define NAME "Amluto Connector"
+  !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AmlutoConnector"
+!endif
 !define EXE "AmlutoConnector.exe"
-!define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AmlutoConnector"
 !define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
 !define APPROVED "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"
 
@@ -184,6 +189,18 @@ Section "App"
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" $0
+
+  ; A start entry of another copy, such as the portable one, now starts the installed app.
+  ReadRegStr $0 HKCU "${RUNKEY}" "AmlutoConnector"
+  ${If} $0 != ""
+    WriteRegStr HKCU "${RUNKEY}" "AmlutoConnector" '"$INSTDIR\${EXE}" --hidden'
+  ${EndIf}
+
+  ; A copy from another folder can still run. Then the installed app would only open the window of that copy.
+  ExecWait '"$INSTDIR\${EXE}" --quit' $0
+  ${If} $0 = 1
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(STILL_OPEN)" /SD IDOK
+  ${EndIf}
 
   ; The same switch as in Windows Settings > Apps > Startup. The entry itself stays.
   ${If} $StopGui = 1

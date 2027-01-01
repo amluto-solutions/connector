@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "El perfil tiene un error: {0}",
  "The server name was not found. Check your internet connection.": "No se encontró el nombre del servidor. Comprueba tu conexión a Internet.",
  "Language": "Idioma",
- "Same as Windows": "Igual que Windows"
+ "Same as Windows": "Igual que Windows",
+ "Add from a web link": "Añadir desde un enlace web",
+ "Web link": "Enlace web",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Pega el enlace de tu administrador de VPN. Empieza por https:// o openvpn://.",
+ "Get the profile": "Obtener el perfil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "La aplicación no puede usar este enlace. Debe empezar por https:// o openvpn://import-profile/.",
+ "Asking the server…": "Consultando al servidor…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "El servidor rechazó el enlace ({0}). Puede que el enlace sea antiguo o ya se haya usado. Pide uno nuevo a tu administrador de VPN.",
+ "The app cannot trust this server: its certificate is not valid.": "La aplicación no puede confiar en este servidor: su certificado no es válido.",
+ "This link does not give a VPN profile.": "Este enlace no ofrece un perfil de VPN.",
+ "The server did not answer. Check the link and your internet connection.": "El servidor no respondió. Revisa el enlace y tu conexión a internet.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN no permite que este usuario de Windows inicie este perfil. Un administrador debe permitirlo una vez.",
+ "Allow this user?": "¿Permitir a este usuario?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Esto añade a {0} al grupo «{1}» de este PC. Windows pedirá la aprobación de un administrador.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Un usuario de este grupo puede iniciar cualquier perfil de VPN. Un perfil de VPN puede cambiar la configuración de red y enviar el tráfico de Internet de este PC a través de otro servidor. Permite solo a un usuario en el que confíes.",
+ "Allow this user": "Permitir a este usuario",
+ "Not allowed": "No permitido",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows no pudo añadir el usuario al grupo. Pide al administrador de este PC que te añada a «{0}»."
 }

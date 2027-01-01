@@ -38,6 +38,7 @@ public partial class SignInPanel : UserControl
         });
     }
 
+    void AllowClick(object s, RoutedEventArgs e) => _vm!.Allow(Window.GetWindow(this));
     void GoClick(object s, RoutedEventArgs e) => Submit();
     void EditClick(object s, RoutedEventArgs e) { _vm!.EditSignIn = true; User.Text = _vm.UserName; _vm.All(); Ready(); }
 

@@ -133,6 +133,8 @@ public sealed class ProfileVm(Profile profile, AppModel app) : INotifyPropertyCh
     public string StatusTip => !ShowTraffic ? HasMessage ? Status + "\n" + Message : Status
         : string.Join("\n", new[] { Status, Address, L.T("{0} down, {1} up", Down, Up), L.T("Total: {0}", Totals) }.Where(x => x.Length > 0));
     public bool HasMessage => Message is not null;
+    public bool NeedsApproval => IsFailed && _c!.NeedsApproval;
+    public void Allow(System.Windows.Window? owner) => app.Allow(this, owner);
     public string Status => State switch
     {
         VpnState.Off => L.T("Not connected"),

@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profil ima napako: {0}",
  "The server name was not found. Check your internet connection.": "Imena strežnika ni bilo mogoče najti. Preverite internetno povezavo.",
  "Language": "Jezik",
- "Same as Windows": "Enako kot Windows"
+ "Same as Windows": "Enako kot Windows",
+ "Add from a web link": "Dodaj iz spletne povezave",
+ "Web link": "Spletna povezava",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Prilepite povezavo od skrbnika VPN-ja. Začne se z https:// ali openvpn://.",
+ "Get the profile": "Pridobi profil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Aplikacija ne more uporabiti te povezave. Mora se začeti z https:// ali openvpn://import-profile/.",
+ "Asking the server…": "Preverjanje na strežniku…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Strežnik je zavrnil povezavo ({0}). Povezava je morda prestara ali že uporabljena. Zaprosite skrbnika VPN-ja za novo.",
+ "The app cannot trust this server: its certificate is not valid.": "Aplikacija ne more zaupati temu strežniku: njegovo potrdilo ni veljavno.",
+ "This link does not give a VPN profile.": "Ta povezava ne vsebuje profila VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Strežnik ni odgovoril. Preverite spletno povezavo in internetno povezavo.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN temu uporabniku v sistemu Windows ne dovoli zagnati tega profila. Skrbnik mora to enkrat dovoliti.",
+ "Allow this user?": "Dovoliti temu uporabniku?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "To doda {0} v skupino „{1}“ na tem računalniku. Windows zahteva odobritev skrbnika.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Uporabnik v tej skupini lahko zažene kateri koli profil VPN. Profil VPN lahko spremeni omrežne nastavitve in pošlje internetni promet tega računalnika prek drugega strežnika. Dovolite le uporabniku, ki mu zaupate.",
+ "Allow this user": "Dovoli temu uporabniku",
+ "Not allowed": "Ni dovoljeno",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows uporabnika ni mogel dodati v skupino. Prosite skrbnika tega računalnika, naj vas doda v skupino „{0}“."
 }

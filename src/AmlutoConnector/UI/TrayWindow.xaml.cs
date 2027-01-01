@@ -35,13 +35,15 @@ public partial class TrayWindow : Window
     }
     void EndMessage()
     {
-        if (IsMouseOver || Info.IsVisible) { _message.Interval = TimeSpan.FromSeconds(1); return; }
+        // A question for a code stays until the user answers or closes it. Without it, the VPN waits and nobody knows.
+        if (IsMouseOver || Info.IsVisible || _app.Main?.State == VpnState.NeedsSignIn) { _message.Interval = TimeSpan.FromSeconds(1); return; }
         _message.Stop(); if (_openedByMessage || !_app.KeepOnTop) Away();
     }
 
     void CloseClick(object s, RoutedEventArgs e) => Away();
     public void Away() { _message.Stop(); ShowInfo(false); HiddenAt = DateTime.UtcNow; Hide(); }
-    void Place() { var a = SystemParameters.WorkArea; Left = a.Right - ActualWidth - 12; Top = a.Bottom - ActualHeight - 12; }
+    // At the start, Warm prepares this window outside the screen. It must stay there.
+    void Place() { if (Left < -20000) return; var a = Theme.Screen(); MaxHeight = Math.Max(200, a.Height - 24); Left = a.Right - ActualWidth - 12; Top = a.Bottom - ActualHeight - 12; }
     public void Open() { _message.Stop(); Show(); Place(); Activate(); }
     void ToggleClick(object s, RoutedEventArgs e) { if (_app.Main is { } p) _app.Toggle(p, this); }
     void RepairClick(object s, RoutedEventArgs e) => _app.Repair();

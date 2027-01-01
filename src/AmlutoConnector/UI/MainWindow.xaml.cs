@@ -15,13 +15,14 @@ public partial class MainWindow : Window
     public MainWindow(AppModel app)
     {
         _app = app; InitializeComponent(); DataContext = app;
+        Height = Math.Min(Height, Theme.Screen().Height - 16);   // at a scale of 200 %, a small screen has less room than the window wants
         Words(); L.Changed += Words;
         SourceInitialized += (_, _) => Theme.Frame(this);
         Closing += (_, e) => { e.Cancel = true; Hide(); };   // X hides the window; the VPN stays on
         _app.PropertyChanged += (_, _) => { StayOnTop(); if (HistoryBox.IsExpanded && _historyCount != _app.History.Entries.Count) ShowHistory(); };
         // A maximized window on top would hide every other program.
-        void StayOnTop() { bool on = _app.KeepOnTop && WindowState != WindowState.Maximized; if (Topmost != on) Topmost = on; }
-        StayOnTop();
+        void StayOnTop() { bool on = _app.KeepOnTop && WindowState != WindowState.Maximized; if (Topmost != on) Topmost = on; if (on && IsVisible) Theme.EnsureOnTop(this); }
+        StayOnTop(); Deactivated += (_, _) => Dispatcher.BeginInvoke(StayOnTop); IsVisibleChanged += (_, _) => Dispatcher.BeginInvoke(StayOnTop);
         // On some PCs, a fast change of size (a drag to the top of the screen) leaves black areas and old pictures.
         // So the whole window is drawn again when the size is stable, and once more after the Windows animation.
         var draw = new DispatcherTimer(DispatcherPriority.Background); int left = 0;
@@ -237,6 +238,14 @@ public partial class MainWindow : Window
             return added;
         }
         catch (Exception x) when (x is IOException or InvalidDataException or UnauthorizedAccessException) { Ask.Show(this, L.T("Not imported"), $"{Path.GetFileName(f)}: {x.Message}", "OK", null); return null; }
+    }
+
+    void AddLinkClick(object s, RoutedEventArgs e)
+    {
+        string temp = "";
+        try { temp = Backup.NewFolder(); if (WebLink.Show(this, temp) is { } f) Add([f]); }
+        catch (Exception x) when (x is IOException or UnauthorizedAccessException) { Ask.Show(this, L.T("Not imported"), x.Message, "OK", null); }
+        finally { try { if (temp != "") Directory.Delete(temp, true); } catch (Exception x) when (x is IOException or UnauthorizedAccessException) { } }
     }
 
     void AddZip(string zip)

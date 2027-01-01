@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Het profiel heeft een fout: {0}",
  "The server name was not found. Check your internet connection.": "De servernaam is niet gevonden. Controleer je internetverbinding.",
  "Language": "Taal",
- "Same as Windows": "Hetzelfde als Windows"
+ "Same as Windows": "Hetzelfde als Windows",
+ "Add from a web link": "Toevoegen via webkoppeling",
+ "Web link": "Webkoppeling",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Plak de koppeling van je VPN-beheerder. Die begint met https:// of openvpn://.",
+ "Get the profile": "Profiel ophalen",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "De app kan deze koppeling niet gebruiken. Die moet beginnen met https:// of openvpn://import-profile/.",
+ "Asking the server…": "Server wordt gevraagd…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "De server heeft de koppeling geweigerd ({0}). De koppeling is misschien te oud of al gebruikt. Vraag je VPN-beheerder om een nieuwe.",
+ "The app cannot trust this server: its certificate is not valid.": "De app kan deze server niet vertrouwen: het certificaat is niet geldig.",
+ "This link does not give a VPN profile.": "Deze koppeling geeft geen VPN-profiel.",
+ "The server did not answer. Check the link and your internet connection.": "De server reageerde niet. Controleer de koppeling en je internetverbinding.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN staat deze Windows-gebruiker niet toe dit profiel te starten. Een beheerder moet dit één keer toestaan.",
+ "Allow this user?": "Deze gebruiker toestaan?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Dit voegt {0} toe aan de groep “{1}” op deze pc. Windows vraagt om een beheerder.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Een gebruiker in deze groep kan elk VPN-profiel starten. Een VPN-profiel kan de netwerkinstellingen wijzigen en het internetverkeer van deze pc via een andere server sturen. Sta alleen een gebruiker toe die je vertrouwt.",
+ "Allow this user": "Deze gebruiker toestaan",
+ "Not allowed": "Niet toegestaan",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows kon de gebruiker niet aan de groep toevoegen. Vraag de beheerder van deze pc om je aan “{0}” toe te voegen."
 }

@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Hồ sơ có lỗi: {0}",
  "The server name was not found. Check your internet connection.": "Không tìm thấy tên máy chủ. Kiểm tra kết nối Internet của bạn.",
  "Language": "Ngôn ngữ",
- "Same as Windows": "Giống Windows"
+ "Same as Windows": "Giống Windows",
+ "Add from a web link": "Thêm từ liên kết web",
+ "Web link": "Liên kết web",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Dán liên kết từ quản trị viên VPN của bạn. Liên kết bắt đầu bằng https:// hoặc openvpn://.",
+ "Get the profile": "Lấy hồ sơ",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Ứng dụng không thể dùng liên kết này. Liên kết phải bắt đầu bằng https:// hoặc openvpn://import-profile/.",
+ "Asking the server…": "Đang hỏi máy chủ…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Máy chủ đã từ chối liên kết ({0}). Liên kết có thể đã quá cũ hoặc đã được dùng. Hãy nhờ quản trị viên VPN cấp liên kết mới.",
+ "The app cannot trust this server: its certificate is not valid.": "Ứng dụng không thể tin máy chủ này: chứng chỉ của máy chủ không hợp lệ.",
+ "This link does not give a VPN profile.": "Liên kết này không cung cấp hồ sơ VPN.",
+ "The server did not answer. Check the link and your internet connection.": "Máy chủ không phản hồi. Hãy kiểm tra liên kết và kết nối internet của bạn.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN không cho phép người dùng Windows này khởi động hồ sơ này. Quản trị viên phải cho phép một lần.",
+ "Allow this user?": "Cho phép người dùng này?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Thao tác này thêm {0} vào nhóm “{1}” trên PC này. Windows yêu cầu quản trị viên phê duyệt.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Người dùng trong nhóm này có thể khởi động mọi hồ sơ VPN. Hồ sơ VPN có thể thay đổi cài đặt mạng và gửi lưu lượng Internet của PC này qua một máy chủ khác. Chỉ cho phép người dùng mà bạn tin cậy.",
+ "Allow this user": "Cho phép người dùng này",
+ "Not allowed": "Không được phép",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows không thể thêm người dùng vào nhóm. Hãy nhờ quản trị viên của PC này thêm bạn vào nhóm “{0}”."
 }

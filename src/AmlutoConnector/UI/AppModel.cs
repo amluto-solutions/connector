@@ -25,7 +25,7 @@ public sealed class AppModel : INotifyPropertyChanged
     public string? NewVersion { get; private set; }
     public bool HasUpdate => NewVersion is not null;
     /// <summary>True while the windows stay above other windows: the setting is on and there is no connection.</summary>
-    public bool KeepOnTop => Settings.OnTop && Active is not { ShowTraffic: true };
+    public bool KeepOnTop => Settings.OnTop && Active is not { State: VpnState.Connected };
     public ProfileVm? Active => Profiles.FirstOrDefault(p => p.IsActive);
     /// <summary>The profile in the small tray window: the active one, or else the first.</summary>
     public ProfileVm? Main => Active ?? Profiles.FirstOrDefault(p => p.Profile.Id == _last) ?? Profiles.FirstOrDefault();
@@ -106,6 +106,18 @@ public sealed class AppModel : INotifyPropertyChanged
         _ = System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, All);
         await run;
         if (p.IsFailed) CheckInstall(); All();
+    }
+
+    /// <summary>OpenVPN refused this Windows user: explains it, lets Windows ask for an administrator, and connects.</summary>
+    public async void Allow(ProfileVm p, System.Windows.Window? owner)
+    {
+        if (!Ask.Show(owner, L.T("Allow this user?"), L.T("This adds {0} to the group \u201c{1}\u201d on this PC. Windows asks for an administrator.", Environment.UserName, UserApproval.Group) + "\n\n"
+            + L.T("A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust."), L.T("Allow this user"), L.T("Not now"))) return;
+        switch (await UserApproval.Ask())
+        {
+            case ApprovalResult.Allowed: if (!p.IsActive) Toggle(p, owner); break;
+            case ApprovalResult.Failed: Ask.Show(owner, L.T("Not allowed"), L.T("Windows could not add the user to the group. Ask the administrator of this PC to add you to \u201c{0}\u201d.", UserApproval.Group), "OK", null); break;
+        }
     }
 
     public void SetStartWithWindows(bool on)

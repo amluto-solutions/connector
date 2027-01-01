@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profilyje yra klaida: {0}",
  "The server name was not found. Check your internet connection.": "Serverio pavadinimas nerastas. Patikrinkite interneto ryšį.",
  "Language": "Kalba",
- "Same as Windows": "Kaip „Windows“"
+ "Same as Windows": "Kaip „Windows“",
+ "Add from a web link": "Pridėti iš interneto nuorodos",
+ "Web link": "Interneto nuoroda",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Įklijuokite iš VPN administratoriaus gautą nuorodą. Ji prasideda https:// arba openvpn://.",
+ "Get the profile": "Gauti profilį",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Programa negali naudoti šios nuorodos. Ji turi prasidėti https:// arba openvpn://import-profile/.",
+ "Asking the server…": "Klausiama serverio…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Serveris atmetė nuorodą ({0}). Nuoroda gali būti per sena arba jau panaudota. Paprašykite VPN administratoriaus naujos.",
+ "The app cannot trust this server: its certificate is not valid.": "Programa negali pasitikėti šiuo serveriu: jo sertifikatas negalioja.",
+ "This link does not give a VPN profile.": "Ši nuoroda nepateikia VPN profilio.",
+ "The server did not answer. Check the link and your internet connection.": "Serveris neatsakė. Patikrinkite nuorodą ir interneto ryšį.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN neleidžia šiam „Windows“ naudotojui paleisti šio profilio. Administratorius turi tai leisti vieną kartą.",
+ "Allow this user?": "Leisti šį naudotoją?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Tai prideda {0} prie grupės „{1}“ šiame kompiuteryje. „Windows“ paprašys administratoriaus patvirtinimo.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Šios grupės naudotojas gali paleisti bet kurį VPN profilį. VPN profilis gali pakeisti tinklo nustatymus ir siųsti šio kompiuterio interneto srautą per kitą serverį. Leiskite tik naudotojui, kuriuo pasitikite.",
+ "Allow this user": "Leisti šį naudotoją",
+ "Not allowed": "Neleidžiama",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "„Windows“ negalėjo pridėti naudotojo prie grupės. Paprašykite šio kompiuterio administratoriaus pridėti jus prie grupės „{0}“."
 }

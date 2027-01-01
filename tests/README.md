@@ -16,7 +16,7 @@ The test server runs in Docker, only on your PC, with a made-up user. It makes n
 
 ```powershell
 docker build -t amluto-vpn-test spike/docker
-docker run -d --rm --name amluto-vpn-test --cap-add NET_ADMIN -p 127.0.0.1:11940:1194 -v "${PWD}/spike/out:/out" amluto-vpn-test
+docker run -d --rm --name amluto-vpn-test --cap-add NET_ADMIN -p 127.0.0.1:11940:1194 -p 127.0.0.1:11941:1195 -v "${PWD}/spike/out:/out" amluto-vpn-test
 ```
 
 Stop it with `docker stop amluto-vpn-test`.

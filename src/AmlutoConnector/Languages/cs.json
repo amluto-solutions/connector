@@ -239,5 +239,22 @@
  "The profile has an error: {0}": "Profil má chybu: {0}",
  "The server name was not found. Check your internet connection.": "Název serveru nebyl nalezen. Zkontrolujte připojení k internetu.",
  "Language": "Jazyk",
- "Same as Windows": "Stejný jako ve Windows"
+ "Same as Windows": "Stejný jako ve Windows",
+ "Add from a web link": "Přidat z webového odkazu",
+ "Web link": "Webový odkaz",
+ "Paste the link from your VPN administrator. It starts with https:// or openvpn://.": "Vložte odkaz od správce VPN. Začíná na https:// nebo openvpn://.",
+ "Get the profile": "Stáhnout profil",
+ "The app cannot use this link. It must start with https:// or openvpn://import-profile/.": "Aplikace nemůže tento odkaz použít. Musí začínat na https:// nebo openvpn://import-profile/.",
+ "Asking the server…": "Dotaz na server…",
+ "The server refused the link ({0}). The link can be too old, or used already. Ask your VPN administrator for a new one.": "Server odkaz odmítl ({0}). Odkaz může být příliš starý nebo už použitý. Požádejte správce VPN o nový.",
+ "The app cannot trust this server: its certificate is not valid.": "Aplikace nemůže tomuto serveru důvěřovat: jeho certifikát není platný.",
+ "This link does not give a VPN profile.": "Tento odkaz neposkytuje VPN profil.",
+ "The server did not answer. Check the link and your internet connection.": "Server neodpověděl. Zkontrolujte odkaz a své připojení k internetu.",
+ "OpenVPN does not let this Windows user start this profile. An administrator must allow it one time.": "OpenVPN tomuto uživateli Windows nedovolí spustit tento profil. Správce jej musí jednou povolit.",
+ "Allow this user?": "Povolit tomuto uživateli?",
+ "This adds {0} to the group “{1}” on this PC. Windows asks for an administrator.": "Tím se {0} přidá do skupiny „{1}“ na tomto počítači. Windows vyžádá oprávnění správce.",
+ "A user in this group can start any VPN profile. A VPN profile can change the network settings and send the internet traffic of this PC through another server. Allow only a user that you trust.": "Uživatel v této skupině může spustit libovolný profil VPN. Profil VPN může změnit nastavení sítě a poslat síťový provoz tohoto počítače přes jiný server. Povolte pouze uživatele, kterému důvěřujete.",
+ "Allow this user": "Povolit tomuto uživateli",
+ "Not allowed": "Nepovoleno",
+ "Windows could not add the user to the group. Ask the administrator of this PC to add you to “{0}”.": "Windows nemohl uživatele přidat do skupiny. Požádejte správce tohoto počítače, aby vás přidal do skupiny „{0}“."
 }
